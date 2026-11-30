@@ -19,7 +19,7 @@ spec:
           seed-nix:
             image: &image
               repository: ghcr.io/heavybullets8/devbox
-              tag: main@sha256:484d0cf005442b20b5bbfb9c9276f869f2b6f9cd0fbab20034497595d6458b69
+              tag: main@sha256:797eb3e1cce7fbe212c788bce8596de2fd94f719fbfe0b3945173e53a7277843
             command: ["/bin/devbox-seed-nix"]
             resources:
               requests:
