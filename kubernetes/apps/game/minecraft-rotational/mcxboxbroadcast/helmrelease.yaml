@@ -30,7 +30,7 @@ spec:
           app:
             image:
               repository: ghcr.io/mcxboxbroadcast/standalone
-              tag: latest@sha256:6a8c8ad0442f12b6d7cfcafd948c116cd6471429d8ad2254344ec313d9518462
+              tag: latest@sha256:80b37d1d8ef9d1f670e8e512851aba031ff27399b11ccccbed03e64e6465eefb
             command: ["/bin/sh", "-c", "java -jar /opt/app/MCXboxBroadcastStandalone.jar 2>&1 | tee /tmp/app.log"]
             env:
               TZ: ${TIMEZONE}
