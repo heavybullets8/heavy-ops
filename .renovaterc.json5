@@ -27,6 +27,8 @@
   ignorePaths: [
     "**/*.sops.*",
     "**/resources/**",
+    // Preserve the hibernated recovery cluster's original image and extensions.
+    "kubernetes/apps/database/cloudnative-pg/cluster/retained-postgres16.yaml",
   ],
   flux: {
     managerFilePatterns: ["/(^|/)kubernetes/.+\\.ya?ml$/"]
