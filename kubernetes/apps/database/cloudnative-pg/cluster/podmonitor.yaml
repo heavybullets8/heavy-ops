@@ -3,11 +3,11 @@
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
 metadata:
-  name: postgres16
+  name: postgres
 spec:
   podMetricsEndpoints:
     - port: metrics
   selector:
     matchLabels:
-      cnpg.io/cluster: postgres16
+      cnpg.io/cluster: postgres
       cnpg.io/podRole: instance

@@ -3,19 +3,12 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: postgres16
+  name: postgres
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:23719505c7cc417b043ffd9998b44ab8d57fec1d92f0bf11b231a1754a5962f2
   instances: 3
-  managed:
-    services:
-      additional:
-        - selectorType: rw
-          serviceTemplate:
-            metadata:
-              name: postgres-rw
-            spec:
-              type: ClusterIP
   primaryUpdateStrategy: unsupervised
   primaryUpdateMethod: switchover
   storage:
@@ -57,12 +50,22 @@ spec:
         barmanObjectName: postgres-objectstore
         # Note: serverName version needs to be incremented
         # when recovering from an existing cnpg cluster
-        serverName: postgres16-08
+        serverName: postgres-09
   # Note: previousCluster needs to be set to the name of the previous
   # cluster when recovering from an existing cnpg cluster
   bootstrap:
     recovery:
-      source: &previousCluster postgres16-07
+      source: &previousCluster postgres16-08
+      recoveryTarget:
+        backupID: 20261202T233100
+      database: app
+      owner: app
+      secret:
+        name: postgres16-app
+  # Promote only after the recovered standby reaches the frozen source LSN.
+  replica:
+    enabled: false
+    source: *previousCluster
   # Note: externalClusters is needed when recovering from an existing cnpg cluster
   externalClusters:
     - name: *previousCluster

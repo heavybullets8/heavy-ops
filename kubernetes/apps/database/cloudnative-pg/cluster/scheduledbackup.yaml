@@ -9,10 +9,10 @@ spec:
   immediate: true
   backupOwnerReference: self
   cluster:
-    name: postgres16
+    name: postgres
   method: plugin
   pluginConfiguration:
     name: barman-cloud.cloudnative-pg.io
     parameters:
       barmanObjectName: postgres-objectstore
-      serverName: postgres16-08
+      serverName: postgres-09

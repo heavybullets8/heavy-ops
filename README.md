@@ -125,3 +125,19 @@ with separate demo/admin databases and the `bighorn-byte-development` 1Password
 item. It contains fictional dealers, has no provider credentials or workers,
 and limits outbound network access to DNS and PostgreSQL. Its login is stored
 in that item. Keep development values out of the production runtime items.
+
+## PostgreSQL cluster
+
+The shared PostgreSQL cluster is named `postgres`; its name does not track the
+server major version. Applications use `postgres-rw.database.svc.cluster.local`
+or the existing external PostgreSQL hostname and load-balancer address.
+Nextcloud also stores its database host in its persisted configuration; update
+that setting with `occ config:system:set dbhost` when changing the endpoint.
+
+The December 2026 rename keeps PostgreSQL 18.7 and VectorChord 1.1.1. New backups
+use `postgres-09`, isolated from the former `postgres16-08` archive. The retained
+`postgres16` cluster is hibernated and protected from Flux pruning so its three
+original volumes and app credential Secret remain available. Do not scale it
+down or remove it as routine cleanup. After the new cluster accepts writes,
+recovery must use the current `postgres-09` backup/WAL history; the old volumes
+are no longer a lossless rollback target.
