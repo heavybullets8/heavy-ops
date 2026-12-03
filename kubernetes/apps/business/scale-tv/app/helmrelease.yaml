@@ -27,7 +27,7 @@ spec:
               TZ: ${TIMEZONE}
               SITE_URL: https://tv.bighornbyte.com
               MAINTENANCE_MODE: "0"
-              PGHOST: postgres16-rw.database.svc.cluster.local
+              PGHOST: postgres-rw.database.svc.cluster.local
               PGPORT: "5432"
               PGDATABASE: scale_tv
               EMAIL_FROM: SCALE TV <no-reply@tv.bighornbyte.com>

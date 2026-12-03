@@ -78,6 +78,13 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  wait: true
+  # The retained postgres16 cluster is intentionally hibernated.
+  # The active writer must still pass its existing Ready health expression.
+  wait: false
+  healthChecks:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: postgres
+      namespace: database
   interval: 30m
-  timeout: 15m
+  timeout: 45m
