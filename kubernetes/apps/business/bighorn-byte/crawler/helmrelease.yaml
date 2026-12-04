@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.29@sha256:1e94cdf687d4bf5745ca645eee94374ced2b66a4873eb758c39003ed0f7a3f5b
+              tag: 0.9.31@sha256:c8d6185755b268ac1ac9b56dfab5dab97afd443dee30ccd5cbe3da06bd6cb6c2
               pullPolicy: Always
             args: ["task", "proxy"]
             lifecycle:
