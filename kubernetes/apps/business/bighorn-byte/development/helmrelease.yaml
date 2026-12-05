@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.41@sha256:b839fbc9a8cdff79f0592d09deb958338b0949cd670ad3a9b3c40365d1f2e3ab
+              tag: 0.9.42@sha256:c250936f1d4644c626b760895259d24548fa0322028e6c5d56acc4b08a806ec2
               pullPolicy: Always
             env:
               TZ: ${TIMEZONE}
@@ -98,7 +98,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.41@sha256:b839fbc9a8cdff79f0592d09deb958338b0949cd670ad3a9b3c40365d1f2e3ab
+              tag: 0.9.42@sha256:c250936f1d4644c626b760895259d24548fa0322028e6c5d56acc4b08a806ec2
               pullPolicy: Always
             env:
               PGHOST: postgres-rw.database.svc.cluster.local
@@ -145,7 +145,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.41@sha256:b839fbc9a8cdff79f0592d09deb958338b0949cd670ad3a9b3c40365d1f2e3ab
+              tag: 0.9.42@sha256:c250936f1d4644c626b760895259d24548fa0322028e6c5d56acc4b08a806ec2
               pullPolicy: Always
             env:
               PGHOST: postgres-rw.database.svc.cluster.local
