@@ -4,22 +4,29 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./externalsecret.yaml
+  - ./ocirepository.yaml
   - ./helmrelease.yaml
   - ./pvc.yaml
 configMapGenerator:
-  - name: recyclarr-configmap
+  - name: recyclarr-configs
     files:
       - ./config/recyclarr.yaml
-      - ./config/settings.yaml
+  - name: recyclarr-settings
+    files:
+      - settings.yml=./config/settings.yaml
+  - name: recyclarr-includes
+    files:
       - ./includes/Radarr_Anime_Quality_Profiles.yaml
       - ./includes/Radarr_Anime_Custom_Formats.yaml
       - ./includes/Sonarr_Anime_Quality_Profiles.yaml
       - ./includes/Sonarr_Anime_Custom_Formats.yaml
       - ./includes/Sonarr_Standard_Quality_Profiles.yaml
       - ./includes/Sonarr_Standard_Custom_Formats.yaml
-      - ./custom-formats/radarr/radarr-custom-release-title-dubbed.json
+  - name: recyclarr-custom-formats
+    files:
       - ./custom-formats/radarr/radarr-language-not-original-or-english.json
-      - ./custom-formats/sonarr/sonarr-custom-release-title-dubbed.json
+      - ./custom-formats/radarr/radarr-custom-release-title-dubbed.json
       - ./custom-formats/sonarr/sonarr-language-not-original-or-english.json
+      - ./custom-formats/sonarr/sonarr-custom-release-title-dubbed.json
 generatorOptions:
   disableNameSuffixHash: true
