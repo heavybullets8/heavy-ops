@@ -1,5 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/master/schemas/settings-schema.json
 
+server:
+  logging:
+    files: false
+
 resource_providers:
   - name: custom-radarr
     type: custom-formats
