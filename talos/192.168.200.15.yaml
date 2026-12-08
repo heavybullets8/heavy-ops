@@ -55,8 +55,11 @@ defaultRuntimeSeccompProfileEnabled: true
 config:
   maxPods: 200
   serializeImagePulls: false
-  imageGCHighThresholdPercent: 70
-  imageGCLowThresholdPercent: 65
+  imageGCHighThresholdPercent: 80
+  imageGCLowThresholdPercent: 70
+  mergeDefaultEvictionSettings: true
+  evictionHard:
+    imagefs.available: "10%"
   # NOTE: kill the process that ran out of memory, not its whole container.
   # One runaway test otherwise takes every devbox session down with it.
   singleProcessOOMKill: true
@@ -98,8 +101,6 @@ apiVersion: v1alpha1
 kind: CRICustomizationConfig
 name: home-runtime
 content: |
-  [plugins."io.containerd.cri.v1.images"]
-  discard_unpacked_layers = false
   [plugins."io.containerd.cri.v1.runtime"]
     [plugins."io.containerd.cri.v1.runtime".containerd]
       default_runtime_name = "nvidia"
