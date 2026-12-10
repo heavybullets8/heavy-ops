@@ -1,0 +1,12 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mk-jm-dev-buildkit-state
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: openebs-zfs-128k
+  resources:
+    requests:
+      storage: 64Gi
