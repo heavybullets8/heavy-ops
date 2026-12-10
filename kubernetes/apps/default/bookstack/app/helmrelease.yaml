@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/linuxserver/bookstack
-              tag: v26.09.3-ls302@sha256:b78cfdc9035b4edc0195901fdf655591ddfce7245ebd5e282af5fdbef2fe1220
+              tag: v26.09.3-ls303@sha256:d7d8ec7e1833ad27062475edbe18a234c15ed65033cea94a7aa7638fd3ae0f02
             env:
               TZ: ${TIMEZONE}
               PUID: "1000"
