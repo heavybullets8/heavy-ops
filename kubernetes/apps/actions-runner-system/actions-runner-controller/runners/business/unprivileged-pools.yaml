@@ -777,7 +777,7 @@ items:
         <<: *ciPoolValues
         githubConfigUrl: https://github.com/Heavybullets8/mk-jm
         runnerScaleSetName: mk-jm-dev-build
-        minRunners: 1
+        minRunners: 0
         maxRunners: 1
         template:
           spec:
