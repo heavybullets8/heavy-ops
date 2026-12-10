@@ -102,7 +102,7 @@ items:
         <<: *ciPoolValues
         githubConfigUrl: https://github.com/Heavybullets8/business-ops
         runnerScaleSetName: business-ops-ci
-        maxRunners: 1
+        maxRunners: 2
   - <<: *ciPool
     metadata:
       name: site-fallback-worker-ci
@@ -765,6 +765,52 @@ items:
             containers:
               - <<: *buildRunner
                 image: ghcr.io/heavybullets8/business-runner:2.338.2@sha256:9df56dfbb9f98ac40bbd054131087991a94c04ff36e1c39408c5317a2e3b5171
+
+  # NOTE: only the dev image builds here. Main and pull request builds stay on mk-jm-build, so neither can
+  # reach the build cache this pool keeps.
+  - <<: *ciPool
+    metadata:
+      name: mk-jm-dev-build
+    spec:
+      <<: *buildPoolSpec
+      values:
+        <<: *ciPoolValues
+        githubConfigUrl: https://github.com/Heavybullets8/mk-jm
+        runnerScaleSetName: mk-jm-dev-build
+        minRunners: 1
+        maxRunners: 1
+        template:
+          spec:
+            <<: *buildPod
+            # WARN: without OnRootMismatch every start rewrites the group and mode of all saved build files.
+            securityContext:
+              fsGroup: 1001
+              fsGroupChangePolicy: OnRootMismatch
+              seccompProfile:
+                type: RuntimeDefault
+            initContainers:
+              - <<: *buildkitSidecar
+                env:
+                  - name: BUILDKIT_SNAPSHOTTER
+                    value: overlayfs
+                resources:
+                  requests:
+                    cpu: 500m
+                    memory: 1Gi
+                    ephemeral-storage: 512Mi
+                  limits:
+                    cpu: 16
+                    memory: 30Gi
+                    ephemeral-storage: 2Gi
+            containers:
+              - <<: *buildRunner
+                image: ghcr.io/heavybullets8/business-runner:2.338.2@sha256:9df56dfbb9f98ac40bbd054131087991a94c04ff36e1c39408c5317a2e3b5171
+            volumes:
+              - *buildWorkVolume
+              - *buildkitSocket
+              - name: buildkit-state
+                persistentVolumeClaim:
+                  claimName: mk-jm-dev-buildkit-state
 
   - <<: *ciPool
     metadata:
