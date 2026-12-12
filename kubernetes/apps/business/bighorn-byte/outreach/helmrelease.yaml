@@ -21,7 +21,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.57@sha256:19832ec9808ca28b7205024e2f363d2d65a2dc80df7834a41b7481aec76e6421
+              tag: 0.9.58@sha256:580c0193edb68ebe4237954f734c129d98938b8a607ee39792d8fec4c529967e
               pullPolicy: Always
             env: &env
               TZ: ${TIMEZONE}
