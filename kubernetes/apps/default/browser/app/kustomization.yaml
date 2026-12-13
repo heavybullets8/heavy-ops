@@ -12,6 +12,6 @@ resources:
 configMapGenerator:
   - name: browser-init-scripts
     files:
-      - 10-clean-chrome-locks=./config/10-clean-chrome-locks.sh
+      - 10-clean-browser-locks=./config/10-clean-browser-locks.sh
 generatorOptions:
   disableNameSuffixHash: true

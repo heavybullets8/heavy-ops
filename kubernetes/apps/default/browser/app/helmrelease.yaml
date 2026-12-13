@@ -21,15 +21,15 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/linuxserver/chrome
-              tag: version-159.0.8154.58-1@sha256:7f77a48c60ec99712e795ca51ffa017409887eae089ae4f64b8a0535c7b58417
+              repository: ghcr.io/linuxserver/brave
+              tag: 1.101.63-ls151@sha256:de6177961f78070b82c43ae4b72f1a1c424354ce3bed7f071f481f9088b1e45c
             env:
               TZ: ${TIMEZONE}
               PUID: "1000"
               PGID: "1000"
               TITLE: Browser
-              # NOTE: Chrome 136+ ignores --remote-debugging-port on the default profile directory.
-              CHROME_CLI: "--user-data-dir=/config/chrome-profile --remote-debugging-port=9222"
+              # NOTE: Chromium 136+ ignores --remote-debugging-port on the default profile directory.
+              BRAVE_CLI: "--user-data-dir=/config/brave-profile --remote-debugging-port=9222"
             probes:
               liveness: &uiProbes
                 enabled: true

@@ -15,11 +15,10 @@
       "pinDigests": true
     },
     {
-      "description": ["Track LinuxServer Chrome versioned releases"],
+      "description": ["Track Brave releases and LinuxServer rebuilds"],
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/linuxserver/chrome"],
-      "versioning": "loose",
-      "allowedVersions": "/^version-\\d+\\.\\d+\\.\\d+\\.\\d+-\\d+$/",
+      "matchPackageNames": ["ghcr.io/linuxserver/brave"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$",
       "pinDigests": true
     },
     {
