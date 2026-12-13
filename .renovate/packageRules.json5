@@ -15,6 +15,14 @@
       "pinDigests": true
     },
     {
+      "description": ["Track LinuxServer Chrome versioned releases"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/linuxserver/chrome"],
+      "versioning": "loose",
+      "allowedVersions": "/^version-\\d+\\.\\d+\\.\\d+\\.\\d+-\\d+$/",
+      "pinDigests": true
+    },
+    {
       "description": ["Follow stable releases for owned application containers"],
       "matchDatasources": ["docker"],
       "matchPackageNames": [

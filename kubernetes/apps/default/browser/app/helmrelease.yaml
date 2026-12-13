@@ -1,0 +1,197 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app browser
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+
+  values:
+    controllers:
+      browser:
+        replicas: 1
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
+
+        containers:
+          app:
+            image:
+              repository: ghcr.io/linuxserver/chrome
+              tag: version-159.0.8154.58-1@sha256:7f77a48c60ec99712e795ca51ffa017409887eae089ae4f64b8a0535c7b58417
+            env:
+              TZ: ${TIMEZONE}
+              PUID: "1000"
+              PGID: "1000"
+              TITLE: Browser
+              # NOTE: Chrome 136+ ignores --remote-debugging-port on the default profile directory.
+              CHROME_CLI: "--user-data-dir=/config/chrome-profile --remote-debugging-port=9222"
+            probes:
+              liveness: &uiProbes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: &uiPort 3000
+                  periodSeconds: 15
+                  timeoutSeconds: 3
+                  failureThreshold: 3
+              readiness: *uiProbes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: *uiPort
+                  periodSeconds: 5
+                  timeoutSeconds: 3
+                  failureThreshold: 30
+            resources:
+              requests:
+                cpu: 500m
+                memory: 1Gi
+              limits:
+                memory: 6Gi
+
+          mcp:
+            image:
+              repository: mcr.microsoft.com/playwright/mcp
+              tag: v0.0.87@sha256:34a09f5634672531a7955a6a9ae5a4934aa014ec7afc91606c91a8c060d30c14
+            # NOTE: override the image entrypoint so it drops the baked-in --headless --browser chromium flags.
+            command:
+              - /usr/bin/tini
+              - -s
+              - --
+              - node
+              - /app/cli.js
+            args:
+              - --host=0.0.0.0
+              - --port=8931
+              - --cdp-endpoint=http://127.0.0.1:9222
+              - --shared-browser-context
+              - --caps=vision
+              - --ignore-roots
+              - --output-dir=/tmp/playwright-mcp
+              - --allowed-hosts=browser-mcp.${SECRET_DOMAIN},localhost,127.0.0.1
+            probes:
+              liveness: &mcpProbes
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: &mcpPort 8931
+                  periodSeconds: 10
+                  timeoutSeconds: 2
+                  failureThreshold: 3
+              readiness: *mcpProbes
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 1Gi
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 1000
+              runAsGroup: 1000
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+              seccompProfile:
+                type: RuntimeDefault
+
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+
+    service:
+      app:
+        controller: *app
+        ports:
+          http:
+            port: *uiPort
+          mcp:
+            port: *mcpPort
+
+    route:
+      app:
+        forceRename: *app
+        hostnames:
+          - "browser.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *uiPort
+
+      mcp:
+        hostnames:
+          - "browser-mcp.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+        rules:
+          - name: mcp
+            matches:
+              - path:
+                  type: PathPrefix
+                  value: /mcp
+            backendRefs:
+              - identifier: app
+                port: *mcpPort
+            filters:
+              - type: RequestHeaderModifier
+                requestHeaderModifier:
+                  remove: ["Authorization"]
+          - name: metadata
+            matches:
+              - path:
+                  type: PathPrefix
+                  value: /.well-known/oauth-protected-resource
+            filters:
+              - type: ExtensionRef
+                extensionRef:
+                  group: gateway.envoyproxy.io
+                  kind: HTTPRouteFilter
+                  name: browser-mcp-resource-metadata
+
+    persistence:
+      config:
+        existingClaim: browser-config
+        advancedMounts:
+          browser:
+            app:
+              - path: /config
+      dshm:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 2Gi
+        advancedMounts:
+          browser:
+            app:
+              - path: /dev/shm
+      init-scripts:
+        type: configMap
+        name: browser-init-scripts
+        defaultMode: 0755
+        advancedMounts:
+          browser:
+            app:
+              - path: /custom-cont-init.d
+                readOnly: true
+      tmp:
+        type: emptyDir
+        sizeLimit: 512Mi
+        advancedMounts:
+          browser:
+            mcp:
+              - path: /tmp

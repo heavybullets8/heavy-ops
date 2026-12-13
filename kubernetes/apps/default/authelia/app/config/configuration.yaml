@@ -104,6 +104,8 @@ identity_providers:
           refresh_token: 30d
         bighorn-byte-outreach-mcp:
           refresh_token: 30d
+        browser-mcp:
+          refresh_token: 30d
     cors:
       endpoints: ["authorization", "token", "revocation", "introspection"]
       allowed_origins_from_client_redirect_uris: true
@@ -127,6 +129,11 @@ identity_providers:
         rules:
           - policy: two_factor
             subject: 'user:kyler'
+      browser-mcp-owner:
+        default_policy: deny
+        rules:
+          - policy: two_factor
+            subject: 'user:kyler'
     scopes:
       "jobs:launch": { claims: [] }
       "jobs:read": { claims: [] }
@@ -136,6 +143,7 @@ identity_providers:
       "kubernetes:operate": { claims: [] }
       "outreach:read": { claims: [] }
       "outreach:write": { claims: [] }
+      "browser:operate": { claims: [] }
     claims_policies:
       grafana:
         id_token: ['email', 'name', 'groups', 'preferred_username']
@@ -241,6 +249,25 @@ identity_providers:
         requested_audience_mode: implicit
         audience: ["https://outreach-mcp.${SECRET_DOMAIN}"]
         scopes: [openid, offline_access, email, profile, "outreach:read", "outreach:write"]
+        response_types: [code]
+        grant_types: [authorization_code, refresh_token]
+        redirect_uris:
+          - https://chatgpt.com/connector_platform_oauth_redirect
+          - https://claude.ai/api/mcp/auth_callback
+          - https://claude.com/api/mcp/auth_callback
+          - http://localhost:47823/callback
+      - client_id: browser-mcp
+        client_name: Heavy Ops Browser
+        public: true
+        authorization_policy: browser-mcp-owner
+        lifespan: browser-mcp
+        require_pkce: true
+        pkce_challenge_method: S256
+        token_endpoint_auth_method: none
+        access_token_signed_response_alg: RS256
+        requested_audience_mode: implicit
+        audience: ["https://browser-mcp.${SECRET_DOMAIN}"]
+        scopes: [openid, offline_access, email, profile, "browser:operate"]
         response_types: [code]
         grant_types: [authorization_code, refresh_token]
         redirect_uris:
