@@ -16,6 +16,7 @@ spec:
         issuer: "https://auth.${SECRET_DOMAIN}"
         audiences:
           - "https://browser-mcp.${SECRET_DOMAIN}"
+          - "https://browser-mcp.${SECRET_DOMAIN}/mcp"
         remoteJWKS:
           uri: "https://auth.${SECRET_DOMAIN}/jwks.json"
   authorization:
