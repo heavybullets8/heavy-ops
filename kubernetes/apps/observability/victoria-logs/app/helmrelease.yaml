@@ -15,6 +15,12 @@ spec:
   values:
     fullnameOverride: victoria-logs
     server:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 512Mi
+        limits:
+          memory: 4Gi
       persistentVolume:
         enabled: true
         storageClassName: openebs-hostpath
