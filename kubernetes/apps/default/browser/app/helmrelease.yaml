@@ -235,8 +235,8 @@ spec:
           browser:
             media-sync:
               - path: /tmp
-      # NOTE: post images synced from the private bighorn-media repo, mounted inside the
-      # MCP output dir so browser_file_upload can attach them (current/<path>).
+      # NOTE: post images synced from the private bighorn-media repo, read-only for the MCP
+      # at /media/current/<path>. Kept out of /tmp/playwright-mcp so the MCP can still write there.
       media:
         type: emptyDir
         sizeLimit: 1Gi
@@ -245,5 +245,5 @@ spec:
             media-sync:
               - path: /media
             mcp:
-              - path: /tmp/playwright-mcp/media
+              - path: /media
                 readOnly: true
