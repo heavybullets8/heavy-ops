@@ -106,6 +106,39 @@ spec:
               seccompProfile:
                 type: RuntimeDefault
 
+          media-sync:
+            image:
+              repository: registry.k8s.io/git-sync/git-sync
+              tag: v4.8.1
+            args:
+              - --repo=https://github.com/heavybullets8/bighorn-media
+              - --ref=main
+              - --period=30s
+              - --depth=1
+              - --root=/media
+              - --link=current
+              - --git-config=safe.directory:*
+            env:
+              HOME: /tmp
+            envFrom:
+              - secretRef:
+                  name: browser-media-secret
+            resources:
+              requests:
+                cpu: 10m
+                memory: 25Mi
+              limits:
+                memory: 128Mi
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 1000
+              runAsGroup: 1000
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+              seccompProfile:
+                type: RuntimeDefault
+
     defaultPodOptions:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -195,3 +228,22 @@ spec:
           browser:
             mcp:
               - path: /tmp
+      media-sync-tmp:
+        type: emptyDir
+        sizeLimit: 64Mi
+        advancedMounts:
+          browser:
+            media-sync:
+              - path: /tmp
+      # NOTE: post images synced from the private bighorn-media repo, mounted inside the
+      # MCP output dir so browser_file_upload can attach them (current/<path>).
+      media:
+        type: emptyDir
+        sizeLimit: 1Gi
+        advancedMounts:
+          browser:
+            media-sync:
+              - path: /media
+            mcp:
+              - path: /tmp/playwright-mcp/media
+                readOnly: true

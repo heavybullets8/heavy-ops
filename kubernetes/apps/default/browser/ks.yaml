@@ -13,6 +13,9 @@ spec:
   components:
     - ../../../../components/forward-auth
     - ../../../../components/gatus/guarded
+  dependsOn:
+    - name: onepassword
+      namespace: external-secrets
   path: ./kubernetes/apps/default/browser/app
   prune: true
   retryInterval: 2m
