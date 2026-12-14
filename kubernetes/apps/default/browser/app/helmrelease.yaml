@@ -236,7 +236,8 @@ spec:
             media-sync:
               - path: /tmp
       # NOTE: post images synced from the private bighorn-media repo, read-only for the MCP
-      # at /media/current/<path>. Kept out of /tmp/playwright-mcp so the MCP can still write there.
+      # at /home/node/media/current/<path>. The MCP only uploads from /tmp/playwright-mcp or
+      # /home/node, and mounting under /tmp/playwright-mcp makes it root-owned.
       media:
         type: emptyDir
         sizeLimit: 1Gi
@@ -245,5 +246,5 @@ spec:
             media-sync:
               - path: /media
             mcp:
-              - path: /media
+              - path: /home/node/media
                 readOnly: true
