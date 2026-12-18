@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/linuxserver/brave
-              tag: 1.101.63-ls151@sha256:de6177961f78070b82c43ae4b72f1a1c424354ce3bed7f071f481f9088b1e45c
+              tag: 1.101.67-ls153@sha256:e672fc040af5e5405b8e1741e0f0ee7c396d9a517de0a2504dbcfca45ee33a7a
             env:
               TZ: ${TIMEZONE}
               PUID: "1000"
