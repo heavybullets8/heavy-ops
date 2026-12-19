@@ -134,10 +134,9 @@ or the existing external PostgreSQL hostname and load-balancer address.
 Nextcloud also stores its database host in its persisted configuration; update
 that setting with `occ config:system:set dbhost` when changing the endpoint.
 
-The December 2026 rename keeps PostgreSQL 18.7 and VectorChord 1.1.1. New backups
-use `postgres-09`, isolated from the former `postgres16-08` archive. The retained
+The cluster runs PostgreSQL 19.0 with VectorChord 1.5.0. Backups use
+`postgres-10`, isolated from the prior PG 18 `postgres-09` archive. The retained
 `postgres16` cluster is hibernated and protected from Flux pruning so its three
 original volumes and app credential Secret remain available. Do not scale it
-down or remove it as routine cleanup. After the new cluster accepts writes,
-recovery must use the current `postgres-09` backup/WAL history; the old volumes
-are no longer a lossless rollback target.
+down or remove it as routine cleanup. Recovery must use the current
+`postgres-10` backup/WAL history.

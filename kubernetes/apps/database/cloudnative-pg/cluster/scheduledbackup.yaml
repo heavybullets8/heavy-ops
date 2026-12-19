@@ -15,4 +15,4 @@ spec:
     name: barman-cloud.cloudnative-pg.io
     parameters:
       barmanObjectName: postgres-objectstore
-      serverName: postgres-09
+      serverName: postgres-10
