@@ -43,7 +43,7 @@ spec:
                     command:
                       - /bin/sh
                       - -c
-                      - find /tmp/app.log -mmin -5 | grep -q .
+                      - find /tmp/app.log -mmin -5 | grep -q . && tail -n 10 /tmp/app.log | grep -q "Updated session!"
                   initialDelaySeconds: 300
                   periodSeconds: 60
                   failureThreshold: 3
