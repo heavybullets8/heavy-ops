@@ -206,7 +206,7 @@ items:
             containers:
               - &databaseRunner
                 <<: *ciRunner
-                image: ghcr.io/heavybullets8/business-runner:2.339.0@sha256:b7162431089d5297fb8881371a05e5c4ac44641953f22e6d6a06ecc093e9263c
+                image: ghcr.io/heavybullets8/business-runner:2.339.1@sha256:d5bf4ee91f4355c6a43b5c95f426f851d222abbd4994f6ecb02bf2061f3f8fe3
             volumes:
               - *workVolume
               - &postgresData
@@ -324,7 +324,7 @@ items:
             <<: *databasePod
             containers:
               - <<: *databaseRunner
-                image: ghcr.io/heavybullets8/business-runner:2.339.0@sha256:b7162431089d5297fb8881371a05e5c4ac44641953f22e6d6a06ecc093e9263c
+                image: ghcr.io/heavybullets8/business-runner:2.339.1@sha256:d5bf4ee91f4355c6a43b5c95f426f851d222abbd4994f6ecb02bf2061f3f8fe3
             initContainers:
               - <<: *postgresSidecar
                 args: ["-p", "5432", "-c", "listen_addresses=127.0.0.1", "-c", "max_connections=400"]
@@ -357,7 +357,7 @@ items:
             <<: *databasePod
             containers:
               - <<: *databaseRunner
-                image: ghcr.io/heavybullets8/business-runner:2.339.0@sha256:b7162431089d5297fb8881371a05e5c4ac44641953f22e6d6a06ecc093e9263c
+                image: ghcr.io/heavybullets8/business-runner:2.339.1@sha256:d5bf4ee91f4355c6a43b5c95f426f851d222abbd4994f6ecb02bf2061f3f8fe3
             initContainers:
               - <<: *postgresSidecar
                 args: ["-p", "5432", "-c", "listen_addresses=127.0.0.1", "-c", "max_connections=400"]
@@ -764,7 +764,7 @@ items:
             <<: *buildPod
             containers:
               - <<: *buildRunner
-                image: ghcr.io/heavybullets8/business-runner:2.339.0@sha256:b7162431089d5297fb8881371a05e5c4ac44641953f22e6d6a06ecc093e9263c
+                image: ghcr.io/heavybullets8/business-runner:2.339.1@sha256:d5bf4ee91f4355c6a43b5c95f426f851d222abbd4994f6ecb02bf2061f3f8fe3
 
   # NOTE: only the dev image builds here. Main and pull request builds stay on mk-jm-build, so neither can
   # reach the build cache this pool keeps.
@@ -804,7 +804,7 @@ items:
                     ephemeral-storage: 2Gi
             containers:
               - <<: *buildRunner
-                image: ghcr.io/heavybullets8/business-runner:2.339.0@sha256:b7162431089d5297fb8881371a05e5c4ac44641953f22e6d6a06ecc093e9263c
+                image: ghcr.io/heavybullets8/business-runner:2.339.1@sha256:d5bf4ee91f4355c6a43b5c95f426f851d222abbd4994f6ecb02bf2061f3f8fe3
             volumes:
               - *buildWorkVolume
               - *buildkitSocket
@@ -829,7 +829,7 @@ items:
             <<: *buildPod
             containers:
               - <<: *buildRunner
-                image: ghcr.io/heavybullets8/business-runner:2.339.0@sha256:b7162431089d5297fb8881371a05e5c4ac44641953f22e6d6a06ecc093e9263c
+                image: ghcr.io/heavybullets8/business-runner:2.339.1@sha256:d5bf4ee91f4355c6a43b5c95f426f851d222abbd4994f6ecb02bf2061f3f8fe3
   - <<: *ciPool
     metadata:
       name: mail-mcp-build
