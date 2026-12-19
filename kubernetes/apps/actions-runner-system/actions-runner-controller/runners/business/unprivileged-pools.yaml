@@ -390,7 +390,7 @@ items:
             <<: *ciPod
             containers:
               - <<: *ciRunner
-                image: ghcr.io/heavybullets8/business-nix-runner:2.339.0@sha256:73bb2d98aedb3443cbb5aed9cd47a9a35374e9f67384e10988ca783fc2f7a654
+                image: ghcr.io/heavybullets8/business-nix-runner:2.339.1@sha256:b92bb7add88b0b4955234ac684725188b7d87b11e66b7874b2be815aa3b2f72f
   - <<: *ciPool
     metadata:
       name: fcc-spam-reporter-ci
