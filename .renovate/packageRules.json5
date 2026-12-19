@@ -76,12 +76,6 @@
       "allowedVersions": "/^\\d+\\.\\d+-standard-trixie$/"
     },
     {
-      "description": ["vchord-scratch"],
-      "matchDatasources": ["docker"],
-      "matchDepNames": ["ghcr.io/tensorchord/vchord-scratch"],
-      "versioning": "regex:^pg(?<major>\\d+)-v(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
-    },
-    {
       "description": ["Separate minor and patch updates for Kubernetes"],
       "matchDatasources": ["docker"],
       "matchDepNames": ["ghcr.io/siderolabs/kubelet"],
