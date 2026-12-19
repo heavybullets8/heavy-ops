@@ -118,11 +118,27 @@ instance:
         target:
           kind: Deployment
           name: (helm-controller|kustomize-controller)
-      - # Cancel health checks on new Kustomizations revisions
+      - # Cancel health checks on new revisions for Kustomizations and HelmReleases
         patch: |-
           - op: add
             path: /spec/template/spec/containers/0/args/-
             value: --feature-gates=CancelHealthCheckOnNewRevision=true
+        target:
+          kind: Deployment
+          name: (kustomize-controller|helm-controller)
+      - # Bypass local source cache when fetching artifacts
+        patch: |-
+          - op: add
+            path: /spec/template/spec/containers/0/args/-
+            value: --feature-gates=DirectSourceFetch=true
+        target:
+          kind: Deployment
+          name: (kustomize-controller|helm-controller)
+      - # Reduce log cardinality and migrate stored CRD API versions automatically
+        patch: |-
+          - op: add
+            path: /spec/template/spec/containers/0/args/-
+            value: --feature-gates=GroupChangeLog=true,MigrateAPIVersion=true
         target:
           kind: Deployment
           name: kustomize-controller

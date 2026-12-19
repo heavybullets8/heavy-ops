@@ -65,12 +65,32 @@ addresses:
 ---
 apiVersion: v1alpha1
 kind: ResolverConfig
+nameservers:
+  - address: 1.1.1.1
+    protocol: DoH
+    tlsServerName: cloudflare-dns.com
+  - address: 1.0.0.1
+    protocol: DoH
+    tlsServerName: cloudflare-dns.com
 searchDomains:
   disableDefault: true
 hostDNS:
   enabled: true
   forwardKubeDNSToHost: false
   resolveMemberNames: true
+---
+# NOTE: IP-based NTP avoids a clock/TLS deadlock at boot when all DNS uses DoH
+apiVersion: v1alpha1
+kind: TimeSyncConfig
+enabled: true
+ntp:
+  servers:
+    - 162.159.200.1
+    - 162.159.200.123
+---
+apiVersion: v1alpha1
+kind: OOMConfig
+strictCgroupClassOrdering: true
 ---
 apiVersion: v1alpha1
 kind: RegistryAuthConfig
