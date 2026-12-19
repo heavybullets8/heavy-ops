@@ -10,8 +10,18 @@ bpf:
   datapathMode: netkit
   distributedLRU:
     enabled: true
+  events:
+    drop:
+      enabled: false
+    policyVerdict:
+      enabled: false
+    trace:
+      enabled: false
   mapDynamicSizeRatio: 0.08
 bpfClockProbe: true
+l7Proxy: false
+pmtuDiscovery:
+  enabled: true
 cgroup:
   automount:
     enabled: false

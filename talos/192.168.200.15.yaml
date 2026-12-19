@@ -135,7 +135,10 @@ params:
   net.ipv4.tcp_wmem: 4096 262144 67108864
   net.ipv4.tcp_mtu_probing: "1"
   user.max_user_namespaces: "11255"
+  vm.dirty_background_bytes: "268435456"
+  vm.dirty_bytes: "1073741824"
   vm.nr_hugepages: "3072"
+  vm.vfs_cache_pressure: "50"
 ---
 apiVersion: v1alpha1
 kind: KubeTalosAPIAccessConfig
@@ -174,7 +177,28 @@ kind: KubeAuditPolicyConfig
 configuration:
   apiVersion: audit.k8s.io/v1
   kind: Policy
+  omitStages:
+    - RequestReceived
   rules:
+    - level: None
+      verbs: ["get", "list", "watch"]
+      resources:
+        - group: ""
+          resources: ["events", "endpoints", "pods/status", "nodes/status"]
+        - group: "discovery.k8s.io"
+          resources: ["endpointslices"]
+        - group: "coordination.k8s.io"
+          resources: ["leases"]
+    - level: None
+      verbs: ["get", "list", "watch"]
+      userGroups: ["system:nodes"]
+    - level: None
+      verbs: ["get", "list", "watch"]
+      users:
+        - system:kube-controller-manager
+        - system:kube-scheduler
+        - system:serviceaccount:observability:kube-prometheus-stack-prometheus
+        - system:serviceaccount:observability:kube-state-metrics
     - level: Metadata
 ---
 apiVersion: v1alpha1

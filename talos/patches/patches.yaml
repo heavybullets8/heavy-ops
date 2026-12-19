@@ -93,6 +93,10 @@ kind: OOMConfig
 strictCgroupClassOrdering: true
 ---
 apiVersion: v1alpha1
+kind: FilesystemTrimConfig
+interval: 168h
+---
+apiVersion: v1alpha1
 kind: RegistryAuthConfig
 name: ghcr.io
 username: heavybullets8

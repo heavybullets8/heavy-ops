@@ -9,6 +9,13 @@ serviceAccount:
 service:
   name: kube-dns
   clusterIP: "10.96.0.10"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: null
+    memory: 256Mi
 servers:
   - zones:
       - zone: .
@@ -47,17 +54,16 @@ servers:
           health_check 5s
       - name: cache
         configBlock: |-
+          success 9984 300
+          denial 9984 30
           prefetch 20
           serve_stale
-        parameters: 30
+        parameters: 300
       - name: loop
       - name: reload
       - name: loadbalance
       - name: prometheus
         parameters: 0.0.0.0:9153
-      - name: log
-        configBlock: |-
-          class error
 affinity:
   nodeAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
