@@ -4,7 +4,7 @@ metadata:
   name: openebs-zfs-16k
 provisioner: zfs.csi.openebs.io
 parameters:
-  fstype: zfs
+  csi.storage.k8s.io/fstype: zfs
   poolname: speed
   recordsize: "16k"
   compression: lz4
@@ -23,7 +23,7 @@ metadata:
   name: openebs-zfs-64k
 provisioner: zfs.csi.openebs.io
 parameters:
-  fstype: zfs
+  csi.storage.k8s.io/fstype: zfs
   poolname: speed
   recordsize: "64k"
   compression: lz4
@@ -42,7 +42,7 @@ metadata:
   name: openebs-zfs-128k
 provisioner: zfs.csi.openebs.io
 parameters:
-  fstype: zfs
+  csi.storage.k8s.io/fstype: zfs
   poolname: speed
   recordsize: "128k"
   compression: lz4
@@ -61,7 +61,7 @@ metadata:
   name: openebs-zfs-256k
 provisioner: zfs.csi.openebs.io
 parameters:
-  fstype: zfs
+  csi.storage.k8s.io/fstype: zfs
   poolname: speed
   recordsize: "256k"
   compression: lz4
@@ -80,7 +80,7 @@ metadata:
   name: openebs-zfs-1m
 provisioner: zfs.csi.openebs.io
 parameters:
-  fstype: zfs
+  csi.storage.k8s.io/fstype: zfs
   poolname: speed
   recordsize: "1m"
   compression: lz4

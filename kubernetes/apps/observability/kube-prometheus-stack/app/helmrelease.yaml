@@ -76,6 +76,7 @@ spec:
         enabled: false
 
       prometheusSpec:
+        serviceDiscoveryRole: EndpointSlice
         podMonitorSelectorNilUsesHelmValues: false
         probeSelectorNilUsesHelmValues: false
         ruleSelectorNilUsesHelmValues: false

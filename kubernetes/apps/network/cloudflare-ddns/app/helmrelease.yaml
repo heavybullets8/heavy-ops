@@ -28,6 +28,7 @@ spec:
               CF_HOSTS: ${SECRET_DOMAIN}
               CF_ZONES: ${SECRET_DOMAIN}
               CF_RECORDTYPES: A
+              UPDATE_IPV6: "false"
             envFrom:
               - secretRef:
                   name: cloudflare-ddns-secret

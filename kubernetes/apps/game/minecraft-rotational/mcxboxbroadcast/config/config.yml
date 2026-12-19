@@ -5,7 +5,7 @@ session:
   update-interval: 30
 
   # Should we query the bedrock server to sync the session information
-  query-server: true
+  query-server: false
 
   # This uses checker.geysermc.org for querying if the native ping fails
   # This can be useful in the case of docker networks or routing problems causing the native ping to fail

@@ -28,6 +28,7 @@ spec:
               CF_HOSTS: home.bighornbyte.com
               CF_ZONES: bighornbyte.com
               CF_RECORDTYPES: A
+              UPDATE_IPV6: "false"
             envFrom:
               - secretRef:
                   name: cloudflare-ddns-business-secret
