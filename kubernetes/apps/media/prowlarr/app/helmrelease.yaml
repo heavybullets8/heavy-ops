@@ -52,6 +52,7 @@ spec:
               PROWLARR__AUTH__REQUIRED: DisabledForLocalAddresses
               PROWLARR__LOG__LEVEL: info
               PROWLARR__SERVER__PORT: &port 80
+              PROWLARR__SERVER__ALLOWEDHOSTS: prowlarr.${SECRET_DOMAIN},prowlarr.media.svc.cluster.local
               PROWLARR__LOG__DBENABLED: "False"
               TZ: ${TIMEZONE}
             envFrom: *envFrom
@@ -63,6 +64,9 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
+                    httpHeaders:
+                      - name: Host
+                        value: localhost
                   initialDelaySeconds: 0
                   periodSeconds: 10
                   timeoutSeconds: 1
