@@ -47,6 +47,7 @@ operator:
   replicas: 1
 dashboards:
   enabled: true
+policyDenyResponse: icmp
 rollOutCiliumPods: true
 routingMode: native
 securityContext:
