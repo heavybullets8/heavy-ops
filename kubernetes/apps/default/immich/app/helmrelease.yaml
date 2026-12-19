@@ -32,7 +32,7 @@ spec:
                 export PGUSER="$${INIT_POSTGRES_SUPER_USER:-postgres}"
                 export PGPASSWORD="$INIT_POSTGRES_SUPER_PASS"
                 until pg_isready -q; do sleep 1; done
-                psql -d "$INIT_POSTGRES_DBNAME" -c "ALTER EXTENSION vchord UPDATE;" || true
+                psql -d "$INIT_POSTGRES_DBNAME" -c "ALTER EXTENSION vector UPDATE; ALTER EXTENSION vchord UPDATE;" || true
 
         containers:
           immich-server:
@@ -106,9 +106,9 @@ spec:
           env:
             # General
             TZ: ${TIMEZONE}
-            IMMICH_LOG_LEVEL: verbose
-            IMMICH_TRUSTED_PROXIES: 10.96.0.0/16
-            IMMICH_MACHINE_LEARNING_URL: http://127.0.0.1:3003
+            IMMICH_CONFIG_LOGGING_LEVEL: log
+            IMMICH_TRUSTED_PROXIES: 10.69.0.0/16
+            IMMICH_CONFIG_MACHINE_LEARNING_URLS: http://127.0.0.1:3003
             # Redis
             REDIS_HOSTNAME: dragonfly.database.svc.cluster.local
             REDIS_DBINDEX: "2"
@@ -138,8 +138,10 @@ spec:
     persistence:
       library:
         existingClaim: *app
-        globalMounts:
-          - path: /usr/src/app/upload
+        advancedMounts:
+          app:
+            immich-server:
+              - path: /usr/src/app/upload
 
       # Where the machine learning models are stored
       cache:

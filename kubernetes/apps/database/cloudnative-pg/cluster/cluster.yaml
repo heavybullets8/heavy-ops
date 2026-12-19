@@ -22,6 +22,8 @@ spec:
       max_connections: "400"
       shared_buffers: 512MB
       huge_pages: "on"
+      random_page_cost: "1.1"
+      effective_io_concurrency: "200"
       # NOTE: some apps are flaky and leave transactions open, this cleans them up
       idle_in_transaction_session_timeout: "120s"
     shared_preload_libraries:
