@@ -74,24 +74,25 @@ spec:
               repository: ghcr.io/immich-app/immich-machine-learning
               tag: v4.0.0-cuda
             probes:
-              liveness: &probes
+              liveness: &ml-probes
                 enabled: true
                 custom: true
-                spec: &spec
+                spec: &ml-spec
                   httpGet:
                     path: /ping
                     port: 3003
                   initialDelaySeconds: 0
-                  periodSeconds: 10
-                  timeoutSeconds: 1
-                  failureThreshold: 3
-              readiness: *probes
+                  periodSeconds: 30
+                  timeoutSeconds: 10
+                  failureThreshold: 10
+              readiness: *ml-probes
               startup:
-                <<: *probes
+                <<: *ml-probes
                 spec:
-                  <<: *spec
+                  <<: *ml-spec
                   failureThreshold: 30
                   periodSeconds: 5
+                  timeoutSeconds: 5
                   successThreshold: 1
             resources:
               requests:
