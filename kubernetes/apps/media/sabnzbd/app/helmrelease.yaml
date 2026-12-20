@@ -25,6 +25,10 @@ spec:
             image:
               repository: ghcr.io/home-operations/sabnzbd
               tag: 5.2.0@sha256:ad31f86a7bcbdb6503ccef8e1df94b02271106de9d857de4ce9f303f3a46b810
+            # NOTE: Allow external web UI access behind envoy-external/Authelia; entrypoint.sh has no SABNZBD__INET_EXPOSURE env var.
+            args:
+              - --inet_exposure
+              - "4"
             env:
               TZ: ${TIMEZONE}
               SABNZBD__PORT: &port 80
@@ -35,6 +39,8 @@ spec:
                 sabnzbd.media.svc.cluster,
                 sabnzbd.media.svc.cluster.local,
                 nzb.${SECRET_DOMAIN}
+              SABNZBD__VERIFY_XFF_HEADER: "1"
+              SABNZBD__XFF_TRUSTED_HOSTS: 10.69.0.0/16
             envFrom:
               - secretRef:
                   name: sabnzbd-secret
