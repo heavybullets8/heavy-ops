@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/master/schemas/settings-schema.json
+# yaml-language-server: $schema=https://schemas.recyclarr.dev/v9.2/settings-schema.json
 
 server:
   logging:

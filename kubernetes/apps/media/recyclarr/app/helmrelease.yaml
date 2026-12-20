@@ -24,8 +24,6 @@ spec:
       existingSecretKey: RECYCLARR_API_KEY
     configs:
       existingConfigMap: recyclarr-configs
-    includes:
-      existingConfigMap: recyclarr-includes
     settings:
       existingConfigMap: recyclarr-settings
     env:
@@ -44,16 +42,8 @@ spec:
         subPath: radarr-language-not-original-or-english.json
         readOnly: true
       - name: custom-formats
-        mountPath: /config/custom-formats/radarr/radarr-custom-release-title-dubbed.json
-        subPath: radarr-custom-release-title-dubbed.json
-        readOnly: true
-      - name: custom-formats
         mountPath: /config/custom-formats/sonarr/sonarr-language-not-original-or-english.json
         subPath: sonarr-language-not-original-or-english.json
-        readOnly: true
-      - name: custom-formats
-        mountPath: /config/custom-formats/sonarr/sonarr-custom-release-title-dubbed.json
-        subPath: sonarr-custom-release-title-dubbed.json
         readOnly: true
     persistence:
       state:
