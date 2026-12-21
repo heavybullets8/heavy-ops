@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/runescape/rsdw-dedicated
-              tag: 2.0.1@sha256:e8b0a5f59eb03082f43e74f8fd6a9019ba8e37773fcde60e1fc7859eb24b9211
+              tag: 2.0.2@sha256:7762475066d51025e01639eb9a87f18764be74a02bcbe3d0010f42a02774bcc3
             env:
               TZ: ${TIMEZONE}
               RSDW_PORT: &port "7777"
