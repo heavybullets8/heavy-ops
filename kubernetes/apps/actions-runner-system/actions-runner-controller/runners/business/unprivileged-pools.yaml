@@ -125,6 +125,16 @@ items:
         maxRunners: 1
   - <<: *ciPool
     metadata:
+      name: dealer-mail-ci
+    spec:
+      <<: *ciPoolSpec
+      values:
+        <<: *ciPoolValues
+        githubConfigUrl: https://github.com/Heavybullets8/dealer-mail
+        runnerScaleSetName: dealer-mail-ci
+        maxRunners: 1
+  - <<: *ciPool
+    metadata:
       name: image-resize-worker-ci
     spec:
       <<: *ciPoolSpec
