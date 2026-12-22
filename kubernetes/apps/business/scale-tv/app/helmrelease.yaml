@@ -21,7 +21,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/heavybullets8/scale-tv
-              tag: 1.0.0@sha256:804c5d437db979168aa5d8d3335ca8783a2aab483da46dcff0af1bff2056961f
+              tag: 1.1.0@sha256:2466598091dee4b378d939fa129082cce0e1ab504cb9f06a19f0243b7d798644
               pullPolicy: Always
             env: &env
               TZ: ${TIMEZONE}
