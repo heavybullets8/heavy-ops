@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: heavybullets8/site-automation
-          ref: v1
+          ref: e9cdd582c50eeabb9c194812d5b424154b224a88
           token: ${{ steps.app-token.outputs.token }}
           path: .site-automation
           persist-credentials: false
