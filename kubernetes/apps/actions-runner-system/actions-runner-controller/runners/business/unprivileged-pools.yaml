@@ -822,6 +822,52 @@ items:
                 persistentVolumeClaim:
                   claimName: mk-jm-dev-buildkit-state
 
+  # NOTE: only pushes and releases build here. Pull requests stay on bighorn-byte-ci, so they cannot reach the
+  # build cache this pool keeps.
+  - <<: *ciPool
+    metadata:
+      name: bighorn-byte-build
+    spec:
+      <<: *buildPoolSpec
+      values:
+        <<: *ciPoolValues
+        githubConfigUrl: https://github.com/Heavybullets8/bighorn-byte
+        runnerScaleSetName: bighorn-byte-build
+        minRunners: 0
+        maxRunners: 1
+        template:
+          spec:
+            <<: *buildPod
+            # WARN: without OnRootMismatch every start rewrites the group and mode of all saved build files.
+            securityContext:
+              fsGroup: 1001
+              fsGroupChangePolicy: OnRootMismatch
+              seccompProfile:
+                type: RuntimeDefault
+            initContainers:
+              - <<: *buildkitSidecar
+                env:
+                  - name: BUILDKIT_SNAPSHOTTER
+                    value: overlayfs
+                resources:
+                  requests:
+                    cpu: 500m
+                    memory: 1Gi
+                    ephemeral-storage: 512Mi
+                  limits:
+                    cpu: 16
+                    memory: 30Gi
+                    ephemeral-storage: 2Gi
+            containers:
+              - <<: *buildRunner
+                image: ghcr.io/heavybullets8/business-runner:2.339.1@sha256:d5bf4ee91f4355c6a43b5c95f426f851d222abbd4994f6ecb02bf2061f3f8fe3
+            volumes:
+              - *buildWorkVolume
+              - *buildkitSocket
+              - name: buildkit-state
+                persistentVolumeClaim:
+                  claimName: bighorn-byte-buildkit-state
+
   - <<: *ciPool
     metadata:
       name: dealer-sites-build
