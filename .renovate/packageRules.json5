@@ -27,6 +27,7 @@
       "matchPackageNames": [
         "ghcr.io/heavybullets8/scale-tv",
         "ghcr.io/heavybullets8/bighorn-byte-web",
+        "ghcr.io/heavybullets8/bighorn-byte-demo",
         "ghcr.io/heavybullets8/bighorn-byte-browser",
         "ghcr.io/heavybullets8/bighorn-byte-solver"
       ],

@@ -1,0 +1,10 @@
+---
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: bighorn-byte-demo
+spec:
+  endpoints:
+    - dnsName: demo.bighornbyte.com
+      recordType: CNAME
+      targets: [home.bighornbyte.com]
