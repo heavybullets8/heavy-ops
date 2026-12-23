@@ -21,20 +21,21 @@ spec:
           app:
             image: &image
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.66@sha256:8177ea36dd571a71d55a6a4e726925bcf7f18c359276186ed2374883b079c7ea
+              tag: 1.0.1@sha256:93437ddea00b809f0e88fed55ee0f730d9f499bc6da178679b927a505f17ac19
               pullPolicy: Always
             env: &env
               TZ: ${TIMEZONE}
+              PORT: "8080"
               SITE_URL: https://bighornbyte.com
+              DEMO_URL: https://demo.bighornbyte.com
+              DEMO_INTERNAL_URL: http://bighorn-byte-demo.business.svc.cluster.local:8000
               PGHOST: postgres-rw.database.svc.cluster.local
               PGPORT: "5432"
-              PGDATABASE: bighorn_byte_demo
               ADMIN_PGDATABASE: bighorn_byte_admin
               AI_MODEL_EXTRACT: anthropic:claude-haiku-5-5,openai:gpt-6-luna
               AI_MODEL_CLASSIFY: anthropic:claude-haiku-5-5,openai:gpt-6-luna
               AI_MODEL_WRITE: anthropic:claude-haiku-5-5,openai:gpt-6-luna
               AI_MODEL_EMAIL: anthropic:claude-opus-5-5,openai:gpt-6.2-sol
-              BHB_CONNECTIONS_BACKEND: remote
               OUTREACH_MAIL_SENDER: kyler@trybighornbyte.com
               OUTREACH_BROWSER_URL: "ws://bighorn-byte-browser.business.svc.cluster.local:3000/$(BROWSER_WS_PATH)"
               OUTREACH_BROWSER_INTERNAL_ORIGIN: http://bighorn-byte-web.business.svc.cluster.local:8000
@@ -45,7 +46,8 @@ spec:
             envFrom: &envFrom
               - secretRef:
                   name: bighorn-byte-outreach-secret
-            args: ["task", "worker"]
+            command: ["/app/bhb-outreach"]
+            args: ["worker"]
             probes:
               liveness:
                 enabled: true
@@ -104,24 +106,25 @@ spec:
             env:
               TZ: ${TIMEZONE}
               SITE_URL: https://bighornbyte.com
+              DEMO_URL: https://demo.bighornbyte.com
               PGHOST: postgres-rw.database.svc.cluster.local
               PGPORT: "5432"
-              PGDATABASE: bighorn_byte_demo
               ADMIN_PGDATABASE: bighorn_byte_admin
               AI_MODEL_EXTRACT: anthropic:claude-haiku-5-5,openai:gpt-6-luna
               AI_MODEL_CLASSIFY: anthropic:claude-haiku-5-5,openai:gpt-6-luna
               AI_MODEL_WRITE: anthropic:claude-haiku-5-5,openai:gpt-6-luna
               AI_MODEL_EMAIL: anthropic:claude-opus-5-5,openai:gpt-6.2-sol
-              BHB_CONNECTIONS_BACKEND: remote
               OUTREACH_MAIL_SENDER: kyler@trybighornbyte.com
               OUTREACH_BROWSER_URL: "ws://bighorn-byte-browser.business.svc.cluster.local:3000/$(BROWSER_WS_PATH)"
               OUTREACH_PROXY_URL: socks5://qbittorrent-gluetun.media.svc.cluster.local:8388
               OUTREACH_SOLVER_URL: http://bighorn-byte-solver.business.svc.cluster.local:8191/v1
               OUTREACH_MCP_PUBLIC_URL: https://outreach-mcp.${SECRET_DOMAIN}
               OUTREACH_MCP_ISSUER: https://auth.${SECRET_DOMAIN}
+              OUTREACH_MCP_PORT: "8080"
               OUTREACH_MCP_OWNER_SUBJECTS: 463c69e1-db21-4eb3-8b29-bf87dbced4df
             envFrom: *envFrom
-            args: ["task", "mcp"]
+            command: ["/app/bhb-outreach"]
+            args: ["mcp"]
             probes:
               liveness:
                 enabled: true
@@ -188,7 +191,8 @@ spec:
                   fieldRef:
                     fieldPath: metadata.labels['batch.kubernetes.io/job-name']
             envFrom: *envFrom
-            args: ["task", "job", "run-outreach-scheduler"]
+            command: ["/app/bhb-outreach"]
+            args: ["job", "run-outreach-scheduler"]
             resources: &scheduledResources
               requests:
                 cpu: 100m
@@ -204,10 +208,12 @@ spec:
         cronjob:
           <<: *cronjob
           schedule: "* * * * *"
+          suspend: true
         containers:
           app:
             <<: *jobContainer
-            args: ["task", "job", "send-outreach-mail"]
+            command: ["/app/bhb-outreach"]
+            args: ["job", "send-outreach-mail"]
 
       run-hourly-maintenance:
         type: cronjob
@@ -220,7 +226,8 @@ spec:
         containers:
           app:
             <<: *jobContainer
-            args: ["task", "job", "run-hourly-maintenance"]
+            command: ["/app/bhb-outreach"]
+            args: ["job", "run-hourly-maintenance"]
 
       run-daily-maintenance:
         type: cronjob
@@ -233,7 +240,8 @@ spec:
         containers:
           app:
             <<: *jobContainer
-            args: ["task", "job", "run-daily-maintenance"]
+            command: ["/app/bhb-outreach"]
+            args: ["job", "run-daily-maintenance"]
 
     defaultPodOptions:
       imagePullSecrets:

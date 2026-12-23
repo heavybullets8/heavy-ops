@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.66@sha256:8177ea36dd571a71d55a6a4e726925bcf7f18c359276186ed2374883b079c7ea
+              tag: 1.0.1@sha256:93437ddea00b809f0e88fed55ee0f730d9f499bc6da178679b927a505f17ac19
               pullPolicy: Always
             env:
               TZ: ${TIMEZONE}
@@ -29,7 +29,6 @@ spec:
               MAINTENANCE_MODE: "0"
               PGHOST: postgres-rw.database.svc.cluster.local
               PGPORT: "5432"
-              PGDATABASE: bighorn_byte_development
               ADMIN_PGDATABASE: bighorn_byte_admin_development
               AI_MODEL_WRITE: anthropic:claude-haiku-5-5
             envFrom:
@@ -82,54 +81,6 @@ spec:
               capabilities:
                 drop:
                   - ALL
-      migrate-demo:
-        type: job
-        # NOTE: Pre-install hooks run before the chart creates its service account.
-        serviceAccount:
-          name: default
-        annotations:
-          helm.sh/hook: pre-install,pre-upgrade
-          helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
-          helm.sh/hook-weight: "-10"
-        job:
-          backoffLimit: 1
-          activeDeadlineSeconds: 600
-        containers:
-          app:
-            image:
-              repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.66@sha256:8177ea36dd571a71d55a6a4e726925bcf7f18c359276186ed2374883b079c7ea
-              pullPolicy: Always
-            env:
-              PGHOST: postgres-rw.database.svc.cluster.local
-              PGPORT: "5432"
-              PGDATABASE: bighorn_byte_development
-              PGUSER:
-                valueFrom:
-                  secretKeyRef:
-                    name: bighorn-byte-development-secret
-                    key: PGUSER
-              PGPASSWORD:
-                valueFrom:
-                  secretKeyRef:
-                    name: bighorn-byte-development-secret
-                    key: PGPASSWORD
-            args:
-              - task
-              - db:deploy
-            resources:
-              requests:
-                cpu: 100m
-                memory: 256Mi
-              limits:
-                cpu: 1
-                memory: 1Gi
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities:
-                drop:
-                  - ALL
       migrate-admin:
         type: job
         serviceAccount:
@@ -145,7 +96,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.66@sha256:8177ea36dd571a71d55a6a4e726925bcf7f18c359276186ed2374883b079c7ea
+              tag: 1.0.1@sha256:93437ddea00b809f0e88fed55ee0f730d9f499bc6da178679b927a505f17ac19
               pullPolicy: Always
             env:
               PGHOST: postgres-rw.database.svc.cluster.local
@@ -161,9 +112,7 @@ spec:
                   secretKeyRef:
                     name: bighorn-byte-development-secret
                     key: ADMIN_PGPASSWORD
-            args:
-              - task
-              - db:admin:deploy
+            command: ["/app/migrate"]
             resources:
               requests:
                 cpu: 100m

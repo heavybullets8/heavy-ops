@@ -25,9 +25,10 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.66@sha256:8177ea36dd571a71d55a6a4e726925bcf7f18c359276186ed2374883b079c7ea
+              tag: 1.0.1@sha256:93437ddea00b809f0e88fed55ee0f730d9f499bc6da178679b927a505f17ac19
               pullPolicy: Always
-            args: ["task", "proxy"]
+            command: ["/app/bhb-outreach"]
+            args: ["proxy"]
             lifecycle:
               preStop:
                 sleep:
@@ -45,9 +46,9 @@ spec:
                 spec:
                   exec: &proxyProbe
                     command:
-                      - deno
-                      - eval
-                      - 'const connection = await Deno.connect({ hostname: "127.0.0.1", port: 8080 }); connection.close();'
+                      - bash
+                      - -c
+                      - 'exec 3<>/dev/tcp/127.0.0.1/8080'
                   periodSeconds: 30
                   timeoutSeconds: 2
                   failureThreshold: 3
