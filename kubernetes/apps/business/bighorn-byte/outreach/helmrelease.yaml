@@ -208,7 +208,6 @@ spec:
         cronjob:
           <<: *cronjob
           schedule: "* * * * *"
-          suspend: true
         containers:
           app:
             <<: *jobContainer
