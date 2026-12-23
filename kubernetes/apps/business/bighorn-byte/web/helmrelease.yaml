@@ -22,21 +22,20 @@ spec:
           app:
             image: &image
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 0.9.66@sha256:8177ea36dd571a71d55a6a4e726925bcf7f18c359276186ed2374883b079c7ea
+              tag: 1.0.1@sha256:93437ddea00b809f0e88fed55ee0f730d9f499bc6da178679b927a505f17ac19
               pullPolicy: Always
             env:
               TZ: ${TIMEZONE}
               SITE_URL: https://bighornbyte.com
               MAINTENANCE_MODE: "0"
+              DEMO_URL: https://demo.bighornbyte.com
               PGHOST: postgres-rw.database.svc.cluster.local
               PGPORT: "5432"
-              PGDATABASE: bighorn_byte_demo
               ADMIN_PGDATABASE: bighorn_byte_admin
               AI_MODEL_EXTRACT: anthropic:claude-haiku-5-5,openai:gpt-6-luna
               AI_MODEL_CLASSIFY: anthropic:claude-haiku-5-5,openai:gpt-6-luna
               AI_MODEL_WRITE: anthropic:claude-haiku-5-5,openai:gpt-6-luna
               AI_MODEL_EMAIL: anthropic:claude-opus-5-5,openai:gpt-6.2-sol
-              BHB_CONNECTIONS_BACKEND: remote
               OUTREACH_MAIL_SENDER: kyler@trybighornbyte.com
               OUTREACH_BROWSER_URL: "ws://bighorn-byte-browser.business.svc.cluster.local:3000/$(BROWSER_WS_PATH)"
               OUTREACH_PROXY_URL: socks5://qbittorrent-gluetun.media.svc.cluster.local:8388
@@ -94,49 +93,15 @@ spec:
               readOnlyRootFilesystem: true
               capabilities: { drop: ["ALL"] }
 
-      migrate-demo:
-        type: job
-        annotations:
-          helm.sh/hook: pre-install,pre-upgrade
-          helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
-          helm.sh/hook-weight: "-10"
-        job: &migrationJob
-          backoffLimit: 1
-          activeDeadlineSeconds: 600
-        containers:
-          app:
-            image: *image
-            env:
-              PGHOST: postgres-rw.database.svc.cluster.local
-              PGPORT: "5432"
-              PGDATABASE: bighorn_byte_demo
-              PGUSER:
-                valueFrom:
-                  secretKeyRef:
-                    name: bighorn-byte-web-secret
-                    key: PGUSER
-              PGPASSWORD:
-                valueFrom:
-                  secretKeyRef:
-                    name: bighorn-byte-web-secret
-                    key: PGPASSWORD
-            args: ["task", "db:deploy"]
-            resources: &migrationResources
-              requests:
-                cpu: 100m
-                memory: 256Mi
-              limits:
-                cpu: 1
-                memory: 1Gi
-            securityContext: *securityContext
-
       migrate-admin:
         type: job
         annotations:
           helm.sh/hook: pre-install,pre-upgrade
           helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
           helm.sh/hook-weight: "-10"
-        job: *migrationJob
+        job:
+          backoffLimit: 1
+          activeDeadlineSeconds: 600
         containers:
           app:
             image: *image
@@ -155,41 +120,14 @@ spec:
                   secretKeyRef:
                     name: bighorn-byte-web-secret
                     key: ADMIN_PGPASSWORD
-            args: ["task", "db:admin:deploy"]
-            resources: *migrationResources
-            securityContext: *securityContext
-
-      indexnow:
-        type: job
-        annotations:
-          helm.sh/hook: post-install,post-upgrade
-          helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
-          helm.sh/hook-weight: "10"
-        job:
-          backoffLimit: 1
-          activeDeadlineSeconds: 660
-        containers:
-          app:
-            image: *image
-            command: ["/bin/sh", "-c"]
-            args:
-              - |
-                if [ -z "$BHB_SOURCE_REVISION" ]; then
-                  echo 'IndexNow skipped: this image predates deployment revision checks.'
-                  exit 0
-                fi
-                deno run --cached-only --frozen --node-modules-dir=none \
-                  --allow-read=/app/static --allow-env=BHB_SOURCE_REVISION \
-                  --allow-net=bighornbyte.com,api.indexnow.org \
-                  /app/scripts/indexnow.ts --all --wait-seconds=600 || \
-                  echo 'IndexNow submission failed; retry with the IndexNow workflow after checking the deployment.'
+            command: ["/app/migrate"]
             resources:
               requests:
-                cpu: 25m
-                memory: 64Mi
-              limits:
-                cpu: 250m
+                cpu: 100m
                 memory: 256Mi
+              limits:
+                cpu: 1
+                memory: 1Gi
             securityContext: *securityContext
 
     defaultPodOptions:
