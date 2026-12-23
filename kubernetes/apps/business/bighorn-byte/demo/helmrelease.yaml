@@ -1,0 +1,174 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app bighorn-byte-demo
+spec:
+  interval: 30m
+  timeout: 15m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+
+  values:
+    controllers:
+      demo:
+        replicas: 1
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
+        initContainers:
+          # NOTE: a database per visitor is created and dropped all day, so they stay off the shared cluster.
+          postgres:
+            image:
+              repository: ghcr.io/cloudnative-pg/postgresql
+              tag: 19.0-standard-trixie@sha256:9955fe9f9b675c4c4ac3891b96ea58a69dc7e029211c9d6a6cd1b2b68deb57c9
+            restartPolicy: Always
+            command:
+              - bash
+              - -ec
+              - |
+                if [ ! -s "$PGDATA/PG_VERSION" ]; then
+                  initdb -D "$PGDATA" -U demo -E UTF8 --locale=C --auth=trust >/dev/null
+                  printf 'CREATE DATABASE demo_control OWNER demo;\n' | postgres --single -D "$PGDATA" postgres >/dev/null
+                fi
+                exec postgres -D "$PGDATA" -c listen_addresses=127.0.0.1 -c unix_socket_directories= \
+                  -c max_connections=400 -c shared_buffers=512MB -c plan_cache_mode=force_generic_plan \
+                  -c synchronous_commit=off -c wal_level=minimal -c max_wal_senders=0
+            env:
+              PGDATA: /var/lib/postgresql/data/pgdata
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command: [pg_isready, -h, "127.0.0.1", -U, demo, -d, demo_control]
+                  periodSeconds: 2
+                  failureThreshold: 60
+            resources:
+              requests:
+                cpu: 250m
+                memory: 512Mi
+              limits:
+                cpu: 4
+                memory: 4Gi
+            securityContext:
+              runAsUser: 26
+              runAsGroup: 26
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+        containers:
+          app:
+            image:
+              repository: ghcr.io/heavybullets8/bighorn-byte-demo
+              tag: 1.0.0@sha256:88fbe565f13db82427e3e484677d3e15c586500735f47c12d6efea9ca21c8612
+              pullPolicy: Always
+            env:
+              TZ: ${TIMEZONE}
+              SITE_URL: https://demo.bighornbyte.com
+              MARKETING_URL: https://bighornbyte.com
+              TRUSTED_PROXY_NETWORKS: 10.69.0.0/16
+              CLIENT_IP_HEADER: cf-connecting-ip
+              PGHOST: 127.0.0.1
+              PGPORT: "5432"
+              PGDATABASE: demo_control
+              PGUSER: demo
+              PGSSLMODE: disable
+              DATABASE_CONNECTION: direct
+              ANALYTICS_CUSTOMER_VISIBLE: "1"
+              ADMIN_PGHOST: postgres-rw.database.svc.cluster.local
+              ADMIN_PGPORT: "5432"
+              ADMIN_PGDATABASE: bighorn_byte_admin
+            envFrom:
+              - secretRef:
+                  name: bighorn-byte-demo-secret
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: &port 8000
+                  periodSeconds: 15
+                  timeoutSeconds: 2
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: *port
+                  periodSeconds: 5
+                  timeoutSeconds: 2
+                  failureThreshold: 3
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: *port
+                  periodSeconds: 5
+                  failureThreshold: 120
+            resources:
+              requests:
+                cpu: 250m
+                memory: 512Mi
+              limits:
+                cpu: 4
+                memory: 4Gi
+            lifecycle:
+              preStop:
+                sleep:
+                  seconds: 5
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+
+    defaultPodOptions:
+      imagePullSecrets:
+        - name: business-ghcr
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        # WARN: without OnRootMismatch every start makes the data directory group-writable and PostgreSQL refuses it.
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+
+    service:
+      app:
+        controller: demo
+        ports:
+          http:
+            port: *port
+
+    persistence:
+      data:
+        existingClaim: bighorn-byte-demo-data
+        advancedMounts:
+          demo:
+            postgres:
+              - path: /var/lib/postgresql/data
+      shm:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 1Gi
+        advancedMounts:
+          demo:
+            postgres:
+              - path: /dev/shm
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp

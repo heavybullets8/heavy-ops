@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/persistentvolumeclaim_v1.json
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bighorn-byte-demo-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: openebs-zfs-16k
+  resources:
+    requests:
+      storage: 40Gi
