@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/radarr
-              tag: 7.0.3.10918@sha256:8d81189d0422f9ab49bde260318ad5786af03e947624f8c8e3011aee641f6089
+              tag: 7.1.2.11103@sha256:3a64b4cd56742812212c4c9850a06c99efde1aae0a37d792b0a77cd65346872e
             env:
               RADARR__APP__INSTANCENAME: Radarr
               RADARR__APP__THEME: dark
