@@ -77,11 +77,8 @@ kubectl --kubeconfig ./kubeconfig exec -i -n game deployment/minecraft -c app --
 kubectl --kubeconfig ./kubeconfig rollout restart deployment/minecraft -n game
 ```
 
-`test-tree-growth.mjs` in the same repository directory exercises the actual
-addon class with missing, clear, solid, and void blocks, and checks that
-unrelated errors remain visible. Pass the installed or extracted script path
-as its argument. To undo the correction, copy the `.bak` over
-`sgs_farm_treemanager.js` and restart only the persistent server.
+To undo the correction, copy the `.bak` over `sgs_farm_treemanager.js` and
+restart only the persistent server.
 
 ## Rotational Server Addons
 
