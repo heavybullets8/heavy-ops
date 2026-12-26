@@ -28,7 +28,7 @@ spec:
           go-between:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent
-              tag: v0.1.0@sha256:82e107deab9d625a697236ad2d775e39ffcb82b73cb857c84c77fe4739ad8699
+              tag: v0.3.0@sha256:c3755271ace1703fa8220f1c277c60ce767d110efb724667b5ac96c91fd0de3b
             env:
               SOCKET_PATH: &socket /run/dealer/agent.sock
               FILES_DIR: /run/dealer/files
