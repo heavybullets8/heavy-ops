@@ -59,14 +59,14 @@ spec:
       fsGroupChangePolicy: OnRootMismatch
       supplementalGroups: [568]
   policy:
-    onMissingSnapshot: Fail
+    onMissingSnapshot: Continue
   repository:
     kind: ClusterRepository
     name: truenas
   source:
-    snapshotRef:
-      name: docmost-bhb-business-cutover-truenas
-      namespace: default
+    fromPolicy:
+      name: docmost-bhb
+      offset: 0
   target:
     populator: {}
 ---
