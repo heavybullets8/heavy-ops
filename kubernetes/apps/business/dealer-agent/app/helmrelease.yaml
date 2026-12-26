@@ -28,7 +28,7 @@ spec:
           go-between:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent
-              tag: v0.1.0@sha256:82e107deab9d625a697236ad2d775e39ffcb82b73cb857c84c77fe4739ad8699
+              tag: v0.4.0@sha256:5deab6c5d4ef703de3dce19ffe5897fac3d41a5433541d3d8036f81227c510a1
             env:
               SOCKET_PATH: &socket /run/dealer/agent.sock
               FILES_DIR: /run/dealer/files
@@ -66,11 +66,13 @@ spec:
           hermes:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent-hermes
-              tag: v0.1.0@sha256:c0a01f0e73d05a8e92667143160f3456a2d80ceea219fac6c632de51c2a8d8d8
+              tag: v0.4.0@sha256:a24515fed6b2982b1826c148ec07cb00ba17ffa48ba0a365de3fa9258bb6cfe5
             env:
               TZ: ${TIMEZONE}
               DEALER_SOCKET_PATH: *socket
               HINDSIGHT_API_URL: http://${APP}:8888
+              MONTHLY_LIMIT_USD: "250"
+              MONTHLY_WARNING_USD: "100"
             envFrom:
               - secretRef:
                   name: ${APP}-hermes
@@ -157,11 +159,18 @@ spec:
               HINDSIGHT_API_WORKER_ID: ${APP}-memory
               HINDSIGHT_API_LLM_PROVIDER: gemini
               HINDSIGHT_API_LLM_MODEL: gemini-helium
+              # NOTE: what a message said is kept as facts only, so forgetting one leaves no copy of its text.
+              HINDSIGHT_API_STORE_DOCUMENT_TEXT: "false"
+              HINDSIGHT_API_LLM_TRACE_ENABLED: "false"
+              HINDSIGHT_API_OPERATION_RETENTION_DAYS: "1"
               HINDSIGHT_API_RETAIN_MISSION: >-
-                Keep lasting facts: how people like to work, how the dealership does things, people,
-                customers, prices and policies. Never save a request to forget, delete or correct a
-                memory, what was to be forgotten, or the assistant saying it forgot. Never save what
-                the assistant did with its tools.
+                Keep lasting facts: how people like to work, how the dealership does things, and what
+                they say about their customers. From a long message, keep each fact worth knowing
+                later. Never save a password, a sign-in code or a card number. Never save a request to
+                forget, delete or correct a memory, what was to be forgotten, or the assistant saying
+                it forgot. Never save what the assistant did with its tools, or anything about what the
+                assistant or the website can or cannot do, offers to do, or is signed in to, whoever
+                said it.
             envFrom:
               - secretRef:
                   name: ${APP}-memory
