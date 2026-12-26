@@ -87,7 +87,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-solver
-              tag: 0.1.3@sha256:a0ca76cde85dc398c1f114825d1577c790645235b91e153d339f233b1b7c6d6d
+              tag: 0.1.4@sha256:79d141b0dda3cc4e6ecc527731ccf91ea9a8ecc72d654925fca9f9e2e3e620f7
               pullPolicy: Always
             env:
               CAPTCHA_SOLVER: "none"
