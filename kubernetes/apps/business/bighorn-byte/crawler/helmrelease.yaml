@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 1.0.12@sha256:6ec6ebd5f252516a34460e99a31391fb08963372a90687bba43fba15d9d28eeb
+              tag: 1.0.13@sha256:f93d866ae5bd270e0d78fedf5dfea0fb1c94e4b2cad10c38efc16c1b1337179c
               pullPolicy: Always
             command: ["/app/bhb-outreach"]
             args: ["proxy"]
@@ -87,7 +87,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-solver
-              tag: 0.1.3@sha256:a0ca76cde85dc398c1f114825d1577c790645235b91e153d339f233b1b7c6d6d
+              tag: 0.1.4@sha256:79d141b0dda3cc4e6ecc527731ccf91ea9a8ecc72d654925fca9f9e2e3e620f7
               pullPolicy: Always
             env:
               CAPTCHA_SOLVER: "none"
@@ -107,11 +107,13 @@ spec:
                 spec:
                   exec: &solverProbe
                     command:
-                      - python3
-                      - -c
-                      - 'import urllib.request; response = urllib.request.urlopen("http://127.0.0.1:8191/health", timeout=2); raise SystemExit(0 if response.status == 200 else 1)'
+                      - curl
+                      - -fsS
+                      - --max-time
+                      - "2"
+                      - http://127.0.0.1:8191/health
                   periodSeconds: 30
-                  timeoutSeconds: 3
+                  timeoutSeconds: 5
                   failureThreshold: 3
               readiness:
                 enabled: true
@@ -119,7 +121,7 @@ spec:
                 spec:
                   exec: *solverProbe
                   periodSeconds: 10
-                  timeoutSeconds: 3
+                  timeoutSeconds: 5
                   failureThreshold: 3
               startup:
                 enabled: true
@@ -127,15 +129,15 @@ spec:
                 spec:
                   exec: *solverProbe
                   periodSeconds: 5
-                  timeoutSeconds: 3
+                  timeoutSeconds: 5
                   failureThreshold: 60
             resources:
               requests:
                 cpu: 1
-                memory: 1Gi
+                memory: 2Gi
               limits:
-                cpu: 2
-                memory: 4Gi
+                cpu: 4
+                memory: 6Gi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities: { drop: ["ALL"] }
