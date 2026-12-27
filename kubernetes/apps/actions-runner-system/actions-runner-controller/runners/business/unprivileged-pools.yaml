@@ -135,6 +135,16 @@ items:
         maxRunners: 1
   - <<: *ciPool
     metadata:
+      name: site-automation-ci
+    spec:
+      <<: *ciPoolSpec
+      values:
+        <<: *ciPoolValues
+        githubConfigUrl: https://github.com/Heavybullets8/site-automation
+        runnerScaleSetName: site-automation-ci
+        maxRunners: 2
+  - <<: *ciPool
+    metadata:
       name: image-resize-worker-ci
     spec:
       <<: *ciPoolSpec
