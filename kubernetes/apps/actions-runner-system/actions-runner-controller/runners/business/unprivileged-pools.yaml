@@ -933,6 +933,8 @@ items:
                 env:
                   - name: BUILDKIT_SNAPSHOTTER
                     value: overlayfs
+                  - name: BUILDKITD_CONFIG
+                    value: /etc/buildkit/buildkitd.toml
                 resources:
                   requests:
                     cpu: 500m
@@ -942,6 +944,13 @@ items:
                     cpu: 16
                     memory: 30Gi
                     ephemeral-storage: 2Gi
+                volumeMounts:
+                  - *buildkitSocketMount
+                  - name: buildkit-state
+                    mountPath: /state
+                  - name: buildkit-config
+                    mountPath: /etc/buildkit
+                    readOnly: true
             containers:
               - <<: *buildRunner
                 image: ghcr.io/heavybullets8/business-runner:2.339.1@sha256:d5bf4ee91f4355c6a43b5c95f426f851d222abbd4994f6ecb02bf2061f3f8fe3
@@ -951,6 +960,9 @@ items:
               - name: buildkit-state
                 persistentVolumeClaim:
                   claimName: dealer-sites-buildkit-state
+              - name: buildkit-config
+                configMap:
+                  name: dealer-sites-buildkit-config
   - <<: *ciPool
     metadata:
       name: mail-mcp-build
