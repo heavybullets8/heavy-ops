@@ -28,7 +28,7 @@ spec:
           go-between:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent
-              tag: v0.8.0@sha256:4fbc82ee600fd0a9659d8e09339d7cc63c1ea049044ddca44eb75b2e2e954e6e
+              tag: v0.9.1@sha256:e097d44110e258e6eb272a0f93111d0e49e0795edfbd5ef7ebd8fd158140f83c
             env:
               SOCKET_PATH: &socket /run/dealer/agent.sock
               FILES_DIR: /run/dealer/files
@@ -66,7 +66,7 @@ spec:
           hermes:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent-hermes
-              tag: v0.8.0@sha256:8adcd58ae0fe5f1340951fdb8721253bf7c99c19dce34ede51ef5a1613399559
+              tag: v0.9.1@sha256:0fe36b320ff556b286f68faecae210016343882e70095851053bd43b09588913
             env:
               TZ: ${TIMEZONE}
               DEALER_SOCKET_PATH: *socket
