@@ -554,6 +554,9 @@ items:
         template:
           spec:
             <<: *buildPod
+            containers:
+              - <<: *buildRunner
+                image: ghcr.io/heavybullets8/business-rust-runner:2.339.1@sha256:3335d416c21cb8b10eed8271efccf96a1a38640547426c6901392a6a28f77d21
   - <<: *ciPool
     metadata:
       name: connelybrothers-ci
