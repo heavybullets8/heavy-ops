@@ -580,7 +580,7 @@ items:
                     ephemeral-storage: 2Gi
             containers:
               - <<: *buildRunner
-                image: ghcr.io/heavybullets8/business-rust-runner:2.339.1@sha256:3335d416c21cb8b10eed8271efccf96a1a38640547426c6901392a6a28f77d21
+                image: ghcr.io/heavybullets8/business-rust-runner:2.339.1@sha256:9098f912a3bef6f5b3a3a700282a8b0c7d0d735cb256790d74df889d0a6a882c
   - <<: *ciPool
     metadata:
       name: connelybrothers-ci
