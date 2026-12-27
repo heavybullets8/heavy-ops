@@ -1,0 +1,9 @@
+[worker.oci]
+gc = true
+
+# NOTE: BuildKit's default policy drops cache mounts unused for 48 hours, and a dealer site can go longer between builds.
+[[worker.oci.gcpolicy]]
+all = true
+reservedSpace = "10GB"
+maxUsedSpace = "80%"
+minFreeSpace = "10%"

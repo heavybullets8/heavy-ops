@@ -6,3 +6,9 @@ resources:
   - ./dealer-sites-buildkit-pvc.yaml
   - ./mk-jm-buildkit-pvc.yaml
   - ./unprivileged-pools.yaml
+configMapGenerator:
+  - name: dealer-sites-buildkit-config
+    files:
+      - buildkitd.toml=./dealer-sites-buildkitd.toml
+generatorOptions:
+  disableNameSuffixHash: true
