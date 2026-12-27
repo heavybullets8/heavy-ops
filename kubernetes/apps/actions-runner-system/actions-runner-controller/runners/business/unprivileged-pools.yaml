@@ -515,6 +515,45 @@ items:
                       resources:
                         requests:
                           storage: 64Gi
+  # NOTE: the kit's Rust check links native code, and the image of deno-kit-ci has no C toolchain.
+  - <<: *ciPool
+    metadata:
+      name: deno-kit-check
+    spec:
+      <<: *ciPoolSpec
+      values:
+        <<: *ciPoolValues
+        runnerScaleSetName: deno-kit-check
+        maxRunners: 1
+        template:
+          spec:
+            <<: *ciPod
+            containers:
+              - <<: *ciRunner
+                image: ghcr.io/heavybullets8/business-runner:2.339.1@sha256:d5bf4ee91f4355c6a43b5c95f426f851d222abbd4994f6ecb02bf2061f3f8fe3
+            volumes:
+              - name: work
+                ephemeral:
+                  volumeClaimTemplate:
+                    spec:
+                      accessModes: [ReadWriteOnce]
+                      storageClassName: openebs-zfs-128k
+                      resources:
+                        requests:
+                          storage: 64Gi
+  - <<: *ciPool
+    metadata:
+      name: dealer-agent-ci
+    spec:
+      <<: *buildPoolSpec
+      values:
+        <<: *ciPoolValues
+        githubConfigUrl: https://github.com/Heavybullets8/dealer-agent
+        runnerScaleSetName: dealer-agent-ci
+        maxRunners: 4
+        template:
+          spec:
+            <<: *buildPod
   - <<: *ciPool
     metadata:
       name: connelybrothers-ci
