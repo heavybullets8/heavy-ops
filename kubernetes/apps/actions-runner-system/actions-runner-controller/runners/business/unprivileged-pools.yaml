@@ -554,6 +554,20 @@ items:
         template:
           spec:
             <<: *buildPod
+            initContainers:
+              - <<: *buildkitSidecar
+                env:
+                  - name: BUILDKIT_SNAPSHOTTER
+                    value: overlayfs
+                resources:
+                  requests:
+                    cpu: 500m
+                    memory: 1Gi
+                    ephemeral-storage: 512Mi
+                  limits:
+                    cpu: 16
+                    memory: 30Gi
+                    ephemeral-storage: 2Gi
             containers:
               - <<: *buildRunner
                 image: ghcr.io/heavybullets8/business-rust-runner:2.339.1@sha256:3335d416c21cb8b10eed8271efccf96a1a38640547426c6901392a6a28f77d21
