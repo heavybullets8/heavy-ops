@@ -34,5 +34,5 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      KOPIUR_CAPACITY: 6Gi
+      KOPIUR_CAPACITY: 15Gi
       KOPIUR_RECORD_SIZE: 256k
