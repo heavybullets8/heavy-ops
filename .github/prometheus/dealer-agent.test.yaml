@@ -1,0 +1,90 @@
+rule_files:
+  - dealer-agent.rules.yaml
+
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'dealer_agent_site_connected{namespace="business", app="dealer-agent-1"}'
+        values: '0x15'
+      - series: 'dealer_agent_hermes_connected{namespace="business", app="dealer-agent-1"}'
+        values: '1x15'
+      - series: 'dealer_agent_site_connected{namespace="business", app="dealer-agent-2"}'
+        values: '1x15'
+      - series: 'dealer_agent_hermes_connected{namespace="business", app="dealer-agent-2"}'
+        values: '0x15'
+      - series: 'kube_deployment_spec_replicas{namespace="business", deployment="dealer-agent-1-agent"}'
+        values: '1x15'
+      - series: 'up{namespace="business", app="dealer-agent-1"}'
+        values: '1x15'
+      - series: 'kube_deployment_spec_replicas{namespace="business", deployment="dealer-agent-2-agent"}'
+        values: '1x15'
+      - series: 'up{namespace="business", app="dealer-agent-2"}'
+        values: '1x3 stale'
+      - series: 'kube_deployment_spec_replicas{namespace="business", deployment="dealer-agent-test-agent"}'
+        values: '1x15'
+      - series: 'up{namespace="business", app="dealer-agent-test"}'
+        values: '0x15'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: PuffNotConnected
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: PuffNotConnected
+        exp_alerts:
+          - exp_labels: {severity: critical, namespace: "business", app: "dealer-agent-1", link: "website"}
+            exp_annotations:
+              summary: "dealer-agent-1 is not connected to website"
+              description: "dealer-agent-1 has had no connection to website for 5 minutes. Read its go-between and hermes logs."
+          - exp_labels: {severity: critical, namespace: "business", app: "dealer-agent-2", link: "Hermes"}
+            exp_annotations:
+              summary: "dealer-agent-2 is not connected to Hermes"
+              description: "dealer-agent-2 has had no connection to Hermes for 5 minutes. Read its go-between and hermes logs."
+      - eval_time: 8m
+        alertname: PuffNotReporting
+        exp_alerts: []
+      - eval_time: 9m
+        alertname: PuffNotReporting
+        exp_alerts:
+          - exp_labels: {severity: critical, namespace: "business", deployment: "dealer-agent-2-agent"}
+            exp_annotations:
+              summary: "dealer-agent-2-agent is not reporting"
+              description: "dealer-agent-2-agent has sent no metrics for 5 minutes. Check its pod."
+  - interval: 1m
+    input_series:
+      - series: 'kube_deployment_spec_replicas{namespace="business", deployment="dealer-agent-1-agent"}'
+        values: '0x15'
+      - series: 'kube_deployment_spec_replicas{namespace="business", deployment="dealer-agent-test-agent"}'
+        values: '1x15'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: PuffNotReporting
+        exp_alerts: []
+  - interval: 1m
+    input_series:
+      - series: 'dealer_agent_spending_dollars{namespace="business", app="dealer-agent-1"}'
+        values: '10+0.3x60'
+      - series: 'dealer_agent_spending_dollars{namespace="business", app="dealer-agent-2"}'
+        values: '99x2 100x57'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: PuffSpendingWarning
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: PuffSpendingWarning
+        exp_alerts:
+          - exp_labels: {severity: warning, namespace: "business", app: "dealer-agent-2"}
+            exp_annotations:
+              summary: "dealer-agent-2 has passed 100 dollars this month"
+              description: "dealer-agent-2 is at 100 dollars of model cost this month."
+      - eval_time: 40m
+        alertname: PuffSpendingFast
+        exp_alerts: []
+      - eval_time: 60m
+        alertname: PuffSpendingFast
+        exp_alerts:
+          - exp_labels: {severity: critical, namespace: "business", app: "dealer-agent-1"}
+            exp_annotations:
+              summary: "dealer-agent-1 is spending fast"
+              description: "dealer-agent-1 added 18 dollars of model cost in the last hour. Read its go-between log."

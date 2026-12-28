@@ -1,0 +1,47 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: dealer-agent
+spec:
+  groups:
+    - name: dealer-agent
+      rules:
+        - alert: PuffNotConnected
+          expr: >-
+            label_replace(min by (namespace, app) (dealer_agent_site_connected{app=~"dealer-agent-[0-9]+"}) == 0, "link", "website", "", "")
+            or label_replace(min by (namespace, app) (dealer_agent_hermes_connected{app=~"dealer-agent-[0-9]+"}) == 0, "link", "Hermes", "", "")
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.app }} is not connected to {{ $labels.link }}"
+            description: "{{ $labels.app }} has had no connection to {{ $labels.link }} for 5 minutes. Read its go-between and hermes logs."
+        - alert: PuffNotReporting
+          expr: >-
+            (max by (namespace, deployment) (kube_deployment_spec_replicas{namespace="business", deployment=~"dealer-agent-[0-9]+-agent"}) > 0)
+            unless on (namespace, deployment)
+            label_replace(max by (namespace, app) (up{namespace="business", app=~"dealer-agent-[0-9]+"}) == 1, "deployment", "$1-agent", "app", "(.+)")
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.deployment }} is not reporting"
+            description: "{{ $labels.deployment }} has sent no metrics for 5 minutes. Check its pod."
+        - alert: PuffSpendingFast
+          expr: >-
+            max by (namespace, app) (increase(dealer_agent_spending_dollars[1h])) > 15
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.app }} is spending fast"
+            description: "{{ $labels.app }} added {{ $value | humanize }} dollars of model cost in the last hour. Read its go-between log."
+        - alert: PuffSpendingWarning
+          expr: >-
+            max by (namespace, app) (dealer_agent_spending_dollars) >= 100
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.app }} has passed 100 dollars this month"
+            description: "{{ $labels.app }} is at {{ $value | humanize }} dollars of model cost this month."
