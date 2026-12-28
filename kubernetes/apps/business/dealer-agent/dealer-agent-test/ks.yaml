@@ -27,5 +27,5 @@ spec:
   timeout: 15m
   postBuild:
     substitute:
-      HERMES_TAG: v0.12.2@sha256:33e9d7769d8b1bdfc65b568cabd524147d748f3c9bed519d2c7279d3023b1d9a
+      HERMES_TAG: v0.12.3@sha256:f953287fb7e37808972b47d319fa08dbb84594ec5a6c38758f8b74c07295140e
       APP: *app
