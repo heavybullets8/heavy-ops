@@ -29,7 +29,7 @@ spec:
           go-between:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent
-              tag: v0.12.3@sha256:7c1cde901f4a0fa710b11f79a04be1bffd97a8bd9aa6a895b4dd4674ea19b0c7
+              tag: v0.13.1@sha256:7c1cde901f4a0fa710b11f79a04be1bffd97a8bd9aa6a895b4dd4674ea19b0c7
             ports:
               - name: metrics
                 containerPort: 8080
