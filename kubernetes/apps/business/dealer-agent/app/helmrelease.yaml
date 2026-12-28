@@ -70,7 +70,7 @@ spec:
           hermes:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent-hermes
-              tag: v0.10.1@sha256:1c49cc54b362d45fca4fc79b5c4aca2d1d562c4a033681f1a3cbb53ef33358d7
+              tag: v0.11.0@sha256:afb8b2bc806a4695cf310baf4d534e972e3c7b9739e0cbf0736d8bcad57d31ce
             env:
               TZ: ${TIMEZONE}
               DEALER_SOCKET_PATH: *socket
