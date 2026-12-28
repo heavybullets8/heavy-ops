@@ -141,6 +141,11 @@ params:
   vm.vfs_cache_pressure: "50"
 ---
 apiVersion: v1alpha1
+kind: SysfsConfig
+params:
+  module.zfs.parameters.zfs_arc_max: "68719476736"
+---
+apiVersion: v1alpha1
 kind: KubeTalosAPIAccessConfig
 allowedRoles:
   - os:admin

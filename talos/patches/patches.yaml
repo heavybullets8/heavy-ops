@@ -88,9 +88,15 @@ ntp:
     - 162.159.200.1
     - 162.159.200.123
 ---
+# NOTE: raise PSI trigger above brief ZFS ARC reclaim stalls
 apiVersion: v1alpha1
 kind: OOMConfig
 strictCgroupClassOrdering: true
+triggerExpression: >-
+  multiply_qos_vectors(d_qos_memory_full_total, {System: 8.0, Podruntime: 4.0}) > 15000.0 &&
+  multiply_qos_vectors(qos_memory_full_avg10, {System: 1.0, Podruntime: 1.0}) > 35.0 &&
+  multiply_qos_vectors(qos_memory_full_avg60, {System: 1.0, Podruntime: 1.0}) > 15.0 &&
+  time_since_trigger > duration("30s")
 ---
 apiVersion: v1alpha1
 kind: RegistryAuthConfig
