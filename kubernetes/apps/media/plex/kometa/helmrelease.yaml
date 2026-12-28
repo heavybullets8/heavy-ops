@@ -31,7 +31,7 @@ spec:
           app: &container_app
             image:
               repository: kometateam/kometa
-              tag: develop@sha256:7d8bd232b5358d98c758e565ab0505efe0f88eea6c077806235ed6c66f87fb00
+              tag: develop@sha256:da4f376b738b6c0cd8e1d420e4cbc95291641cf5c49f1bfc33fc1b9279f285a2
             command:
               - /bin/sh
               - -c
