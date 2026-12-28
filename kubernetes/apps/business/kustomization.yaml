@@ -13,4 +13,6 @@ resources:
   - ./docmost-bhb/ks.yaml
   - ./documenso/ks.yaml
   - ./agent-runner/ks.yaml
+  - ./dealer-agent/dealer-agent-1/ks.yaml
+  - ./dealer-agent/dealer-agent-2/ks.yaml
   - ./dealer-agent/dealer-agent-test/ks.yaml
