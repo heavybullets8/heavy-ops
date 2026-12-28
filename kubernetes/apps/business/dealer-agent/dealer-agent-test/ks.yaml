@@ -28,4 +28,4 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      HERMES_TAG: v0.12.5@sha256:b49842accc6c88db17bc039c1e413a09bbdc52d7289da1ec20b58b144a01fccf
+      HERMES_TAG: v0.12.6@sha256:d9b3a309fb25e72f1341fabaabe4b1b10646d8e0ceaf8e7c93bf1a36ef6e3da7
