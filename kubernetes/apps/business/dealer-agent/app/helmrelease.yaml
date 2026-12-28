@@ -13,6 +13,7 @@ spec:
   values:
     controllers:
       agent:
+        replicas: ${AGENT_REPLICAS:=1}
         strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
@@ -29,6 +30,9 @@ spec:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent
               tag: v0.10.1@sha256:e097d44110e258e6eb272a0f93111d0e49e0795edfbd5ef7ebd8fd158140f83c
+            ports:
+              - name: metrics
+                containerPort: 8080
             env:
               SOCKET_PATH: &socket /run/dealer/agent.sock
               FILES_DIR: /run/dealer/files
@@ -55,7 +59,7 @@ spec:
                   periodSeconds: 10
             resources:
               requests:
-                cpu: 10m
+                cpu: 50m
                 memory: 16Mi
               limits:
                 memory: 256Mi
@@ -98,7 +102,7 @@ spec:
                   failureThreshold: 3
             resources:
               requests:
-                cpu: 100m
+                cpu: "1"
                 memory: 1Gi
               limits:
                 memory: 4Gi
@@ -201,7 +205,7 @@ spec:
                   failureThreshold: 3
             resources:
               requests:
-                cpu: 100m
+                cpu: 500m
                 memory: 2Gi
               limits:
                 memory: 3Gi
