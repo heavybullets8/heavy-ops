@@ -1,0 +1,32 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target:
+      kind: HelmRelease
+    patch: |
+      apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: agent
+      spec:
+        values:
+          configMaps:
+            practice-sites:
+              data:
+                # NOTE: the browser of this instance must never reach a website where a real account could be signed in.
+                practice-sites.json: |
+                  {
+                    "URLBlocklist": ["*"],
+                    "URLAllowlist": ["w3schools.com", "the-internet.herokuapp.com", "example.com"]
+                  }
+          persistence:
+            practice-sites:
+              type: configMap
+              identifier: practice-sites
+              advancedMounts:
+                agent:
+                  hermes:
+                    - path: /etc/brave/policies/managed/practice-sites.json
+                      subPath: practice-sites.json

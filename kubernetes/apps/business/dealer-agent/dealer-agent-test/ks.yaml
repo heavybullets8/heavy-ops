@@ -10,6 +10,8 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  components:
+    - ../components/practice-sites
   dependsOn:
     - name: kopiur-repository
       namespace: kopiur-system
@@ -30,31 +32,3 @@ spec:
       APP: *app
       GO_BETWEEN_TAG: v0.14.2@sha256:fc3adf64c1b6598fa068cd3e80e6161dd78f8d4562fa3bb081a9532d85d997d3
       HERMES_TAG: v0.14.2@sha256:07199998fe9203526880e51201d6ed6c3050304033fc6bbd36d4a00bfbab5285
-  patches:
-    - target:
-        kind: HelmRelease
-      patch: |
-        apiVersion: helm.toolkit.fluxcd.io/v2
-        kind: HelmRelease
-        metadata:
-          name: agent
-        spec:
-          values:
-            configMaps:
-              practice-sites:
-                data:
-                  # NOTE: the browser of this instance must never reach a website where a real account could be signed in.
-                  practice-sites.json: |
-                    {
-                      "URLBlocklist": ["*"],
-                      "URLAllowlist": ["w3schools.com", "the-internet.herokuapp.com", "example.com"]
-                    }
-            persistence:
-              practice-sites:
-                type: configMap
-                identifier: practice-sites
-                advancedMounts:
-                  agent:
-                    hermes:
-                      - path: /etc/brave/policies/managed/practice-sites.json
-                        subPath: practice-sites.json
