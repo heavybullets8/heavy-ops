@@ -55,6 +55,12 @@ loadBalancer:
 operator:
   rollOutPods: true
   replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      memory: 768Mi
 dashboards:
   enabled: true
 policyDenyResponse: icmp
