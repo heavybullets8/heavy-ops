@@ -30,3 +30,5 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      GO_BETWEEN_TAG: v0.15.0@sha256:b3a24dd6e0d6c21ba68ee9847de893347135ba18c9b87a953598bf6c90699be9
+      HERMES_TAG: v0.15.0@sha256:4ee1c81248ffd553a79602f9081d9fba02025c9e1f85a52f0d6db84f466b6a02
