@@ -29,7 +29,7 @@ spec:
           go-between:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent
-              tag: ${GO_BETWEEN_TAG:=v0.12.3@sha256:7c1cde901f4a0fa710b11f79a04be1bffd97a8bd9aa6a895b4dd4674ea19b0c7}
+              tag: ${GO_BETWEEN_TAG:=v0.14.4@sha256:fc3adf64c1b6598fa068cd3e80e6161dd78f8d4562fa3bb081a9532d85d997d3}
             ports:
               - name: metrics
                 containerPort: 8080
@@ -70,7 +70,7 @@ spec:
           hermes:
             image:
               repository: ghcr.io/heavybullets8/dealer-agent-hermes
-              tag: ${HERMES_TAG:=v0.12.3@sha256:f953287fb7e37808972b47d319fa08dbb84594ec5a6c38758f8b74c07295140e}
+              tag: ${HERMES_TAG:=v0.14.4@sha256:9a3c27803a59343c31d5e12ba347149657df82edda72f161be3d2d45def9215a}
             env:
               TZ: ${TIMEZONE}
               DEALER_SOCKET_PATH: *socket
