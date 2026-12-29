@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-web
-              tag: 1.0.14@sha256:a9a7e7ba1cf6df77786fc158a86d27660a5ca97a086979a6dc0498da2b0862be
+              tag: 1.0.15@sha256:fe51f32c9e0efcd10d760c2622430033374f9187b9a3f96fde79b5327d79c731
               pullPolicy: Always
             command: ["/app/bhb-outreach"]
             args: ["proxy"]
