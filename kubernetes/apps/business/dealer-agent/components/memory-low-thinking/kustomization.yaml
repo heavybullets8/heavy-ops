@@ -1,0 +1,11 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target:
+      kind: HelmRelease
+    patch: |
+      - op: add
+        path: /spec/values/controllers/memory/containers/hindsight/env/HINDSIGHT_API_LLM_EXTRA_BODY
+        value: '{"thinking_config": {"thinking_level": "low"}}'
