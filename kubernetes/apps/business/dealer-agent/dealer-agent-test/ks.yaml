@@ -12,6 +12,7 @@ spec:
       app.kubernetes.io/name: *app
   components:
     - ../components/practice-sites
+    - ../components/claude
   dependsOn:
     - name: kopiur-repository
       namespace: kopiur-system
@@ -30,5 +31,5 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      GO_BETWEEN_TAG: v0.15.2@sha256:b3a24dd6e0d6c21ba68ee9847de893347135ba18c9b87a953598bf6c90699be9
-      HERMES_TAG: v0.15.2@sha256:93cf427c13b348420d03e444c44c2e6305820e286ad1ca0a271f41c22bfe56b1
+      GO_BETWEEN_TAG: v0.15.3@sha256:b3a24dd6e0d6c21ba68ee9847de893347135ba18c9b87a953598bf6c90699be9
+      HERMES_TAG: v0.15.3@sha256:16ed0a0d41e72b5d012f9b216bf583433f5a1aea32d71d0407a731d4f3f9c94f
