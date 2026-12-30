@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - externalsecret.yaml
+patches:
+  - target:
+      kind: HelmRelease
+    patch: |
+      # NOTE: without the key Gemini does the tasks.
+      - op: add
+        path: /spec/values/controllers/agent/containers/hermes/envFrom/-
+        value:
+          secretRef:
+            name: ${APP}-claude
+            optional: true
