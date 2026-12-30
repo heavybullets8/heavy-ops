@@ -13,6 +13,7 @@ spec:
   components:
     - ../components/practice-sites
     - ../components/claude
+    - ../components/memory-low-thinking
   dependsOn:
     - name: kopiur-repository
       namespace: kopiur-system
