@@ -63,7 +63,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-demo
-              tag: 1.7.0@sha256:51ed44ea0a866b6634247761e02bb1301a13bc202a05776e9656ebc2b6b3e260
+              tag: 1.7.1@sha256:5c57d1eeaa0bb11630adf0f89bdeb48aa1e22d5d6411134d6aee3766c0d2983b
               pullPolicy: Always
             env:
               TZ: ${TIMEZONE}
