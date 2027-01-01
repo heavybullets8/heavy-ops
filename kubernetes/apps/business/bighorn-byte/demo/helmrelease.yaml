@@ -63,7 +63,7 @@ spec:
           app:
             image:
               repository: ghcr.io/heavybullets8/bighorn-byte-demo
-              tag: 1.9.0@sha256:4d355f2cfa12812c2f644a1568a600b676ebbdae6a42f359b94a2471c7487c9a
+              tag: 1.10.0@sha256:0695770ff4a676ec815b65f10b6e0221b62b3502288bc6a1aaa058c9bd5fbc0a
               pullPolicy: Always
             env:
               TZ: ${TIMEZONE}
@@ -77,7 +77,6 @@ spec:
               PGUSER: demo
               PGSSLMODE: disable
               DATABASE_CONNECTION: direct
-              ANALYTICS_CUSTOMER_VISIBLE: "1"
               ADMIN_PGHOST: postgres-rw.database.svc.cluster.local
               ADMIN_PGPORT: "5432"
               ADMIN_PGDATABASE: bighorn_byte_admin
