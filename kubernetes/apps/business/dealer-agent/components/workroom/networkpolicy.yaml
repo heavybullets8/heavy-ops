@@ -1,0 +1,43 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: ${APP}-workroom
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: ${APP}
+      app.kubernetes.io/controller: workroom
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/instance: ${APP}
+            app.kubernetes.io/controller: agent
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  # NOTE: an empty rule allows nothing, and without any rule everything would be allowed.
+  egress:
+    - {}
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: ${APP}-agent-to-workroom
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: ${APP}
+      app.kubernetes.io/controller: agent
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/instance: ${APP}
+            app.kubernetes.io/controller: workroom
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP

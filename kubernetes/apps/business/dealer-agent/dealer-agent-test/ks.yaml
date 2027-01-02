@@ -13,6 +13,7 @@ spec:
   components:
     - ../components/practice-sites
     - ../components/claude
+    - ../components/workroom
   dependsOn:
     - name: kopiur-repository
       namespace: kopiur-system
@@ -33,3 +34,5 @@ spec:
       APP: *app
       GO_BETWEEN_TAG: v0.15.11@sha256:b3a24dd6e0d6c21ba68ee9847de893347135ba18c9b87a953598bf6c90699be9
       HERMES_TAG: v0.15.11@sha256:a6da449404a7aa8085ba97b7cb0972709bbd5c9f5eb544be4076dfc0220ff909
+      # TODO: the tags of the first release with a workroom, all three together.
+      WORKROOM_TAG: unreleased
