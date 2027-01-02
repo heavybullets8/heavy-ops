@@ -32,7 +32,6 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      GO_BETWEEN_TAG: v0.15.11@sha256:b3a24dd6e0d6c21ba68ee9847de893347135ba18c9b87a953598bf6c90699be9
-      HERMES_TAG: v0.15.11@sha256:a6da449404a7aa8085ba97b7cb0972709bbd5c9f5eb544be4076dfc0220ff909
-      # TODO: the tags of the first release with a workroom, all three together.
-      WORKROOM_TAG: unreleased
+      GO_BETWEEN_TAG: v0.17.0@sha256:2c4f3095bacaf88d2f4cacb6b97ffcbdc902332a607fe78834ce5496ccbef42d
+      HERMES_TAG: v0.17.0@sha256:65cc4a8fca22db1c3a7ab0c38a4abac9dc920d64e4492a872a21ddb99f755b6c
+      WORKROOM_TAG: v0.17.0@sha256:1cf6571f8cbaf5c101835029a7d038325959bcff5a52f7b1d44c02f250f734f7

@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        repository: [heavy-ops, heavy-ops-agent-runner]
+        repository: [heavy-ops, heavy-ops-agent-runner, dealer-agent]
     runs-on: ubuntu-latest
     permissions:
       packages: read
