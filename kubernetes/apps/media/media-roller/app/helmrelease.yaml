@@ -17,7 +17,7 @@ spec:
           app:
             image:
               repository: "ghcr.io/rroller/media-roller"
-              tag: "latest@sha256:c676e0cdf508aa4edaa378fddf064ef5def090f502c224283c5cb2fa9310b2a4"
+              tag: "latest@sha256:f75202fc8da9ec2438aedbcfba869d69d579d7f222189c9b74e84c3cbc660e35"
             command:
               - /bin/sh
               - -c
