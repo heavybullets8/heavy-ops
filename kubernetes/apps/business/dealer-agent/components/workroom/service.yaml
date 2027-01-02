@@ -1,0 +1,13 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${APP}-workroom
+spec:
+  selector:
+    app.kubernetes.io/instance: ${APP}
+    app.kubernetes.io/controller: workroom
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

@@ -1,0 +1,86 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - networkpolicy.yaml
+  - service.yaml
+patches:
+  - target:
+      kind: HelmRelease
+    patch: |
+      apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: agent
+      spec:
+        values:
+          controllers:
+            agent:
+              containers:
+                hermes:
+                  env:
+                    WORKROOM_URL: http://${APP}-workroom:8080
+            workroom:
+              strategy: Recreate
+              pod:
+                hostUsers: false
+                securityContext:
+                  # NOTE: root of its own user namespace, which only gives every job a user of its own.
+                  runAsUser: 0
+                  runAsGroup: 0
+                  seccompProfile: { type: RuntimeDefault }
+                  sysctls:
+                    - name: kernel.shm_rmid_forced
+                      value: "1"
+              containers:
+                runner:
+                  image:
+                    repository: ghcr.io/heavybullets8/dealer-agent-workroom
+                    tag: ${WORKROOM_TAG}
+                  env:
+                    TZ: ${TIMEZONE}
+                  probes:
+                    liveness:
+                      enabled: true
+                      custom: true
+                      spec: &room
+                        httpGet:
+                          path: /
+                          port: 8080
+                        periodSeconds: 30
+                        timeoutSeconds: 10
+                        failureThreshold: 5
+                    readiness:
+                      enabled: true
+                      custom: true
+                      spec:
+                        <<: *room
+                        periodSeconds: 10
+                  resources:
+                    requests:
+                      cpu: 10m
+                      memory: 64Mi
+                    limits:
+                      memory: 2Gi
+                  securityContext:
+                    allowPrivilegeEscalation: false
+                    readOnlyRootFilesystem: true
+                    capabilities: { drop: ["ALL"], add: ["SETGID", "SETUID"] }
+          persistence:
+            workroom-tmp:
+              type: emptyDir
+              medium: Memory
+              sizeLimit: 512Mi
+              advancedMounts:
+                workroom:
+                  runner:
+                    - path: /tmp
+            workroom-shm:
+              type: emptyDir
+              medium: Memory
+              sizeLimit: 64Mi
+              advancedMounts:
+                workroom:
+                  runner:
+                    - path: /dev/shm
