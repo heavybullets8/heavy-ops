@@ -10,6 +10,9 @@ spec:
   chartRef:
     kind: OCIRepository
     name: app-template
+  dependsOn:
+    - name: nvidia-device-plugin
+      namespace: kube-system
   values:
     controllers:
       agent:
@@ -24,6 +27,7 @@ spec:
             fsGroup: 10001
             fsGroupChangePolicy: OnRootMismatch
             runAsNonRoot: true
+            supplementalGroups: [44]
             seccompProfile: { type: RuntimeDefault }
         containers:
           go-between:
@@ -75,6 +79,7 @@ spec:
               TZ: ${TIMEZONE}
               DEALER_SOCKET_PATH: *socket
               HINDSIGHT_API_URL: http://${APP}:8888
+              NVIDIA_DRIVER_CAPABILITIES: graphics,utility,compute
               MONTHLY_LIMIT_USD: "250"
               MONTHLY_WARNING_USD: "100"
             envFrom:
@@ -106,6 +111,7 @@ spec:
                 memory: 1Gi
               limits:
                 memory: 4Gi
+                nvidia.com/gpu: 1
             securityContext: *restricted
 
       memory:
